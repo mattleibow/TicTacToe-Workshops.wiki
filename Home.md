@@ -1,3 +1,3 @@
-Welcome to the TicTacToe Workshops!
+Welcome to the Tic-Tac-Toe Workshops!
 
-THis is going to be a short, 2-day workshop that helps you get started creating your first real Xamarin app using Xamarin.Forms and .NET.
+This is going to be a short, 2-day workshop that helps you get started creating your first real Xamarin app using Xamarin.Forms and .NET.
