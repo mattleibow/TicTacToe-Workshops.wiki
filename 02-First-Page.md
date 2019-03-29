@@ -29,7 +29,7 @@ There are 3 main parts to this:
 
 #### The first few controls
 
-<img align="right" width="300" src="images/01-main-screen.png" />
+<img align="right" width="200" src="images/01-main-screen.png" />
 
 Before we add any controls, we need to decide on some layout logic. There are a few, `Grid`, `StackLayout`, `FlexLayout` or `RelativeLayout`. You can [read more in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
 
