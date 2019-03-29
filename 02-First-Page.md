@@ -8,7 +8,11 @@ Just like with WPF and UWP, Xamarin.Forms uses XAML to construct screens. This i
 
 For the first screen, we want to create a simple screen with a title and two buttons. One to start a game and the other to see stats and scores.
 
+> You can [read more about creating UIs in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface). There is also [information about XAML](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/). All the [documentation for Xamarin.Forms is can be found here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/).
+
 #### The empty page
+
+XAML files are typically named `PageName.xaml` and the code behind for that file is named `PageName.xaml.cs`. So, in the case of our app, we want to open the `MainPage.xaml` file.
 
 To start off, delete all the elements in the file except the root element of `<ContentPage>`. It should look likde this:
 
@@ -26,15 +30,16 @@ There are 3 main parts to this:
  2. The 3 `xmlns` attributes to let the XAML engine, which is an XML engine, understand the actual code
  3. The `x:Class` attribute to let the XAML know what C# type this XAML represents
 
-
 #### The first few controls
 
-Before we add any controls, we need to decide on some layout logic. There are a few, `Grid`, `StackLayout`, `FlexLayout` or `RelativeLayout`. You can [read more in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
+Before we add any controls, we need to decide on some layout logic. There are a few, `Grid`, `StackLayout`, `FlexLayout` or `RelativeLayout`.
+
+> You can [read more about layouts in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
 
 For our app, the launch screen is very simple as we are basically going to have just three controls. These controls are going to be in a vertical stack, with a bit of padding between each control. As a result, the best option for this screen will be to use a `StackLayout` that is centered on the screen.
 
 <p align="center">
-<img width="250" src="images/01-main-screen.png" />
+<img width="250" src="images/02-main-screen.png" />
 </p>
 
 ```xaml
