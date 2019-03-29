@@ -5,7 +5,7 @@ In this section we are going to look at costomizing the appearance of the button
 The first thing we are going to look at is making the buttons appear more beautiful. We need to do this as each platform actually renders them very differently.
 
 <p align="center">
-<img width="250" src="images/04-initial-android.png" />
-<img width="250" src="images/04-initial-ios.png" />
-<img width="250" src="images/04-initial-windows.png" />
+<img width="220" src="images/04-initial-android.png" />
+<img width="220" src="images/04-initial-ios.png" />
+<img width="220" src="images/04-initial-windows.png" />
 </p>
