@@ -1,6 +1,6 @@
 This next section is getting to know some of the basics of Xamarin.Forms and creating an actual app that will run on a device that does something other than just sit there. It shows how to add controls, hook up events and do basic navigation.
 
-### Creating the first page
+## Creating the first page
 
 For the very first page, we don't actually need to create it as there is already the default template page. But, we still need to customize it for the launch screen.
 
@@ -10,7 +10,7 @@ For the first screen, we want to create a simple screen with a title and two but
 
 > You can [read more about creating UIs in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface). There is also [information about XAML](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/). All the [documentation for Xamarin.Forms is can be found here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/).
 
-#### The empty page
+### The empty page
 
 XAML files are typically named `PageName.xaml` and the code behind for that file is named `PageName.xaml.cs`. So, in the case of our app, we want to open the `MainPage.xaml` file.
 
@@ -30,13 +30,13 @@ There are 3 main parts to this:
  2. The 3 `xmlns` attributes to let the XAML engine, which is an XML engine, understand the actual code
  3. The `x:Class` attribute to let the XAML know what C# type this XAML represents
 
-#### The first few controls
+### The first few controls
 
 Before we add any controls, we need to decide on some layout logic. There are a few, `Grid`, `StackLayout`, `FlexLayout` or `RelativeLayout`.
 
 > You can [read more about layouts in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
 
-For our app, the launch screen is very simple as we are basically going to have just three controls. These controls are going to be in a vertical stack, with a bit of padding between each control. As a result, the best option for this screen will be to use a `StackLayout` that is centered on the screen.
+For our game, the launch screen is very simple as we are basically going to have just three controls. These controls are going to be in a vertical stack, with a bit of padding between each control. As a result, the best option for this screen will be to use a `StackLayout` that is centered on the screen.
 
 <p align="center">
 <img width="220" src="images/02-main-screen.png" />
@@ -75,3 +75,25 @@ The next control is the `<Label>` which represents plain text on the screen (whi
 The last two controls are the `<Button>`s. They both have the same properties, but with slightly different values. The `Text` property describes the contents of the button, and uses the `FontSize` to control the size of the text. There is also the `HorizontalOptions` that centers the button. The `WidthRequest` property specifies the width of the button in pixels. This allows us to directly control the size of the button. Similarly, the `HeightRequest` property controls the height of the button.
 
 And that is basically it for creating screens in XAML. For more complex screens, all we do is use more controls as well different layouts.
+
+### Complex property values
+
+In our simple screen that we are building, we have only a few properties with a few simple values. Take, for example, the `<Label>` with the `Text` property:
+
+```xaml
+<Label Text="Tic Tac Toe" />
+```
+
+The value is a simple string and can be placed inline with the attribute. However, this may not always be the case. Some values are more complex and require their own attributes or even their own children. To do this, there is another way to set properties in XAML with an expanded notation called a property element:
+
+```xaml
+<Label>
+    <Label.Text>
+        Tic Tac Toe
+    </Label.Text>
+</Label>
+```
+
+These two chunks of XAML produce the exact same result. The reason we need this second way to set properties is because we will use them for templates, dictionaries, and other non-string values.
+
+> You can [read more about this form of writing properties in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/essential-xaml-syntax).

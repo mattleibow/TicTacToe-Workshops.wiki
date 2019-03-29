@@ -1,6 +1,6 @@
 This section is going to show how we can talk to the code behind from XAML as well as the other way around. Before we look at more advanced things like data bindings, we need to understand how an action in the XAML reaches the code, and how a change in the code updates the screen.
 
-### Responding to events from XAML
+## Responding to events from XAML
 
 One of the most common things that we would want to do is to respond when the user does something on the screen. For example, when the user taps a button.
 
@@ -28,7 +28,7 @@ This is just a normal event handler for any C# code. At runtime, the XAML engine
 > myButton.Clicked += OnPlayClicked;
 > ```
 
-#### Writing event code
+### Writing event code
 
 Now that we have our event wired up, we can start writing the code that will show a popup when the button is tapped.
 
@@ -43,9 +43,9 @@ private void OnPlayClicked(object sender, EventArgs e)
 }
 ```
 
-If we run the app and tap the button, we get a popup.
+If we run the game and tap the button, we get a popup.
 
-### Updating the XAML from code
+## Updating the XAML from code
 
 It is also very easy to interact with XAML controls from code because they are just normal .NET objects in memory.
 
@@ -81,7 +81,7 @@ public MainPage()
 
 Here we can see that we use normal C# properties and can change the properties for the XAML controls.
 
-If we run the app now, we can see that the "scores" button is disabled, and when we tap the "play" button, we get a popup.
+If we run the game now, we can see that the "scores" button is disabled, and when we tap the "play" button, we get a popup.
 
 <p align="center">
 <img width="220" src="images/03-disabled-button.png" />
