@@ -84,6 +84,6 @@ Here we can see that we use normal C# properties and can change the properties f
 If we run the app now, we can see that the "scores" button is disabled, and when we tap the "play" button, we get a popup.
 
 <p align="center">
-<img width="300" src="images/03-disabled-button.png" />
-<img width="300" src="images/03-popup.png" />
+<img width="220" src="images/03-disabled-button.png" />
+<img width="220" src="images/03-popup.png" />
 </p>
