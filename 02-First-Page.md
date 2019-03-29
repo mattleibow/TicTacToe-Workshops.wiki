@@ -36,10 +36,11 @@ For our app, the launch screen is very simple as we are basically going to have 
 
 <details>
 <summary>
-Click to show code.<br />
+Click the image to show code.<br />
 <img width="250" max-width="40%" src="images/01-main-screen.png" />
 </summary>
 <p>
+
 ```xaml
 <StackLayout Padding="20" Spacing="10"
              VerticalOptions="Center"
@@ -60,6 +61,7 @@ Click to show code.<br />
 
 </StackLayout>
 ```
+
 </p>
 </details>
 
