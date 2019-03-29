@@ -43,7 +43,6 @@ For our app, the launch screen is very simple as we are basically going to have 
              HorizontalOptions="Center">
 
     <Label Text="Tic Tac Toe" FontSize="60"
-           VerticalOptions="End"
            HorizontalOptions="Center"
            Margin="0,0,0,10" />
 
@@ -57,3 +56,17 @@ For our app, the launch screen is very simple as we are basically going to have 
 
 </StackLayout>
 ```
+
+Let's go through the code and break it down.
+
+Just like with XAML elements, a UI is a hierarchical system. This means, that container views and child views are represented by nesting the XAML elements.
+
+In this example, we have one container `<StackLayout>` element with three children: `<Label>`, `<Button>` and `<Button>`. So, let's go through all the everything.
+
+The first element is the `<StackLayout>`. This tells the app to draw all the children in a list or stack. We have specified a `Padding` of 20, which means that we want the controls to have 20 pixels of space from the outside edges. The `Spacing` of 20 also works with spaces, but this is the space between each child control. Finally, the `VerticalOptions` and `HorizontalOptions` request that the entire set of controls be centered on the screen both horizontally as well as vertically.
+
+The next control is the `<Label>` which represents plain text on the screen (which is set via the `Text` property). We have specified a `FontSize` of 60. This means that the text height will be 60 pixels. We have also used `HorizontalOptions` to request that the text be centered horizontally. The last property is the `Margin` which controls additional spacing between this control and the surrounding ones. A value of `0,0,0,10` means that we want to add additional spacing of 0 pixels to the left, 0 pixels to the top, 0 pixels to the right, but 10 pixels to the bottom. This effectively a bit more spacing between this label and the next button.
+
+The last two controls are the `<Button>`s. They both have the same properties, but with slightly different values. The `Text` property describes the contents of the button, and uses the `FontSize` to control the size of the text. There is also the `HorizontalOptions` that centers the button. The `WidthRequest` property specifies the width of the button in pixels. This allows us to directly control the size of the button. Similarly, the `HeightRequest` property controls the height of the button.
+
+And that is basically it for creating screens in XAML. For more complex screens, all we do is use more controls as well different layouts.
