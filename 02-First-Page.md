@@ -29,7 +29,7 @@ There are 3 main parts to this:
 
 #### The first few controls
 
-<img align="right" width="200" src="images/01-main-screen.png" />
+<img align="right" width="300" src="images/01-main-screen.png" />
 
 Before we add any controls, we need to decide on some layout logic. There are a few, `Grid`, `StackLayout`, `FlexLayout` or `RelativeLayout`. You can [read more in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
 
@@ -43,7 +43,8 @@ These controls are going to be in a vertical stack, with a bit of padding betwee
 
 ```xaml
 <StackLayout Padding="20" Spacing="10"
-             VerticalOptions="Center" HorizontalOptions="Center">
+             VerticalOptions="Center"
+             HorizontalOptions="Center">
 
     <Label Text="Tic Tac Toe" FontSize="60"
            VerticalOptions="End" HorizontalOptions="Center"
