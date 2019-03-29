@@ -29,8 +29,6 @@ There are 3 main parts to this:
 
 #### The first few controls
 
-<img align="right" width="250" src="images/01-main-screen.png" />
-
 Before we add any controls, we need to decide on some layout logic. There are a few, `Grid`, `StackLayout`, `FlexLayout` or `RelativeLayout`. You can [read more in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
 
 For our app, the launch screen is very simple as we are basically going to have just three controls to start off with:
@@ -41,13 +39,16 @@ For our app, the launch screen is very simple as we are basically going to have 
 
 These controls are going to be in a vertical stack, with a bit of padding between each control.
 
+<img align="right" width="250" src="images/01-main-screen.png" />
+
 ```xaml
 <StackLayout Padding="20" Spacing="10"
              VerticalOptions="Center"
              HorizontalOptions="Center">
 
     <Label Text="Tic Tac Toe" FontSize="60"
-           VerticalOptions="End" HorizontalOptions="Center"
+           VerticalOptions="End"
+           HorizontalOptions="Center"
            Margin="0,0,0,10" />
 
     <Button Text="PLAY" FontSize="30"
