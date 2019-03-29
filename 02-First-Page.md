@@ -37,9 +37,9 @@ For our app, the launch screen is very simple as we are basically going to have 
  2. A "play" button
  3. A "scores" button
 
-These controls are going to be in a vertical stack, with a bit of padding between each control.
-
 <img align="right" width="250" src="images/01-main-screen.png" />
+
+These controls are going to be in a vertical stack, with a bit of padding between each control.
 
 ```xaml
 <StackLayout Padding="20" Spacing="10"
