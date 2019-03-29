@@ -33,13 +33,9 @@ Before we add any controls, we need to decide on some layout logic. There are a 
 
 For our app, the launch screen is very simple as we are basically going to have just three controls. These controls are going to be in a vertical stack, with a bit of padding between each control. As a result, the best option for this screen will be to use a `StackLayout` that is centered on the screen.
 
-
-<details>
-<summary>
-Click the image to show code.<br />
-<img width="250" max-width="40%" src="images/01-main-screen.png" />
-</summary>
-<p>
+<p align="center">
+<img width="250" src="images/01-main-screen.png" />
+</p>
 
 ```xaml
 <StackLayout Padding="20" Spacing="10"
@@ -61,7 +57,3 @@ Click the image to show code.<br />
 
 </StackLayout>
 ```
-
-</p>
-</details>
-
