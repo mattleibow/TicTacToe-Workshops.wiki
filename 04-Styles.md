@@ -10,8 +10,6 @@ If we were to run the game now, we can see that they are very different. iOS doe
 <img width="220" src="images/04-initial-windows.png" />
 </p>
 
-### Choosing colors
-
 The first thing we are going to look at is making the buttons appear more beautiful. We need to do this as each platform actually renders them very differently.
 
 This difference is great if we are going for a truly native look and feel. But, for our game, we want to have the buttons to be consistent so the user knows where to tap. Also, because we have so few elements, we are going to be using the buttons and text to add more color and variety to the screen as it is quite dull now.
@@ -46,7 +44,7 @@ Running this side-by-side with the original, we can see a big difference:
 <img width="220" src="images/04-after-colors.png" />
 </p>
 
-### Creating reusable styles
+## Creating reusable styles
 
 We have improved the visual aspect of the first page, but we have also added duplicate code.
 
@@ -85,7 +83,7 @@ So, to create an empty resource dictionary for the app, we would do this:
 
 > Here, we are using a property element for the `Resources` property of the `<Application>` element.
 
-#### Implicit styles
+### Implicit styles
 
 In this example, we want a implicit style, and this means that it will style _all_ `Button` elements (but not elements that derive from the `Button` type). This is what we want because we don't want to have to tell every button that it needs to use this style.
 
@@ -132,7 +130,7 @@ This will set the style for our launcher page, and any other pages, regardless o
 
 > You can [read more about implicit styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/implicit) in the docs.
 
-#### Explicit styles
+### Explicit styles
 
 One last style that we want to create is a style that we can use when we want to use our custom font for labels. For most cases, we want the system default font for easy-to-read text. But, in some cases, such as for the title text or buttons, we want to use the custom font.
 
@@ -152,7 +150,7 @@ To actually use the style, we have to set the `Style` property of an element:
 
 > You can [read more about implicit styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/explicit) in the docs.
 
-##### Markup extensions
+#### Markup extensions
 
 Settings styles uses a slightly different way to set properties in XAML. Most properties are constant values at compile time but might be changed by the programmer at runtime. For these we can use "normal" property values.
 
