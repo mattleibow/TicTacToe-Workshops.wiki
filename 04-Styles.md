@@ -28,7 +28,8 @@ Now that we have our colors, we can start styling the controls and page (non-col
 
 ```xaml
 <ContentPage BackgroundColor="#FAFAFA">
-    <Label TextColor="#212121" />
+    <Label TextColor="#212121"
+           FontAttributes="Bold" />
     <Button TextColor="#FAFAFA"
             BackgroundColor="#03A9F4"
             CornerRadius="6" />
@@ -119,8 +120,6 @@ Now that we have created our button styles, we also want to override the default
 </Style>
 ```
 
-That was pretty simple and we now also remove the style properties from the title.
-
 For the page background, we also want to override the default color. We could continue with what we are doing here and create a style for `ContentPage`. This would work, but then we might have to duplicate the style for other page types. For example, we are going to be using a `NavigationPage` or a `TabbedPage` for other screens. To create a style that will style all elements _and_ derived elements, we can set the `ApplyToDerivedTypes` property of the style:
 
 ```xaml
@@ -130,3 +129,39 @@ For the page background, we also want to override the default color. We could co
 ```
 
 This will set the style for our launcher page, and any other pages, regardless of the page type.
+
+> You can [read more about implicit styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/implicit) in the docs.
+
+#### Explicit styles
+
+One last style that we want to create is a style that we can use when we want to use our custom font for labels. For most cases, we want the system default font for easy-to-read text. But, in some cases, such as for the title text or buttons, we want to use the custom font.
+
+In this case, we create a style that has to be explicitly attached to an element.
+
+```xaml
+<Style x:Key="FancyFontLabelStyle" TargetType="Label">
+    <Setter Property="FontAttributes" Value="Bold" />
+</Style>
+```
+
+To actually use the style, we have to set the `Style` property of an element:
+
+```xaml
+<Label Style="{StaticResource FancyFontLabelStyle}" />
+```
+
+> You can [read more about implicit styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/explicit) in the docs.
+
+##### Markup extensions
+
+Settings styles uses a slightly different way to set properties in XAML. Most properties are constant values at compile time but might be changed by the programmer at runtime. For these we can use "normal" property values.
+
+For the case of styles, this value is created at runtime when the style is read by the XAML engine. For these properties, we make use of markup extensions, which are typically surrounded by curly braces (`{` and `}`).
+
+Markup extensions let the XAML engine know that it needs to look up the value at runtime. In the case of the styles, we are using the `StaticResource` markup extension. This tells the XAML engine that when loading the value for this property, it needs to look at the resources for the value.
+
+> Data bindings are also markup extensions. Just like with resources, the values are retrieved from some object - called the view model.
+
+There is another type of resource markup extension, and that is the `DynamicResource`. This is very similar to the `StaticResource`, in that it loads a value from the resources. However, unlike the `StaticResource` which only ever loads once, the `DynamicResource` will watch the resources for changes and automatically update the element if it does.
+
+> You can read more about markup extensions [here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/xaml-markup-extensions) and [here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/markup-extensions/consuming).
