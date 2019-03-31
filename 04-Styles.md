@@ -1,6 +1,6 @@
 In this section we are going to look at costomizing the appearance of the buttons and text. We will change colors and shapes in this section, and in the next will look at using different fonts. When creating apps, especially games, we should always try and have a visually pleasing experience. XAML makes this easy to do without having to write complex code.
 
-## Styling the screen
+## Styling the page
 
 If we were to run the game now, we can see that they are very different. iOS does not have a background color for buttons. Android has a gray default text color.
 
@@ -12,7 +12,7 @@ If we were to run the game now, we can see that they are very different. iOS doe
 
 The first thing we are going to look at is making the buttons appear more beautiful. We need to do this as each platform actually renders them very differently.
 
-This difference is great if we are going for a truly native look and feel. But, for our game, we want to have the buttons to be consistent so the user knows where to tap. Also, because we have so few elements, we are going to be using the buttons and text to add more color and variety to the screen as it is quite dull now.
+This difference is great if we are going for a truly native look and feel. But, for our game, we want to have the buttons to be consistent so the user knows where to tap. Also, because we have so few controls, we are going to be using the buttons and text to add more color and variety to the page as it is quite dull now.
 
 Another thing that we might want to do is make sure we don't use pure black (#000000) or pure white (#FFFFFF) as those colors are very harsh and take away from the friendly atmosphere of the game. As a result, we want to pick an almost white and almost black for the text/backgrounds.
 
@@ -85,7 +85,7 @@ So, to create an empty resource dictionary for the app, we would do this:
 
 ### Implicit styles
 
-In this example, we want a implicit style, and this means that it will style _all_ `Button` elements (but not elements that derive from the `Button` type). This is what we want because we don't want to have to tell every button that it needs to use this style.
+In this example, we want a implicit style, and this means that it will style _all_ `Button` controls (but not controls that derive from the `Button` type). This is what we want because we don't want to have to tell every button that it needs to use this style.
 
 Because we are going to style our button, we need to have a look at what styles we want to move. Given that we added these properties to the button:
 
@@ -105,7 +105,7 @@ We know that we need to recreate these properties in a new `<Style>` (which is a
 </Style>
 ```
 
-All styles need to indicate what type of element they will be used for, and in this case we are styling buttons, so we set the `TargetType` property to `Button` (the element type name).
+All styles need to indicate what type of control they will be used for, and in this case we are styling buttons, so we set the `TargetType` property to `Button` (the control type name).
 
 The actual XAML we write is similar in the sense that we have three "setters", one for each property we want to set, but different in that we do not actually use the value, but rather "store" it in the style.
 
@@ -118,7 +118,7 @@ Now that we have created our button styles, we also want to override the default
 </Style>
 ```
 
-For the page background, we also want to override the default color. We could continue with what we are doing here and create a style for `ContentPage`. This would work, but then we might have to duplicate the style for other page types. For example, we are going to be using a `NavigationPage` or a `TabbedPage` for other screens. To create a style that will style all elements _and_ derived elements, we can set the `ApplyToDerivedTypes` property of the style:
+For the page background, we also want to override the default color. We could continue with what we are doing here and create a style for `ContentPage`. This would work, but then we might have to duplicate the style for other page types. For example, we are going to be using a `NavigationPage` or a `TabbedPage` for other pages. To create a style that will style all controls _and_ derived controls, we can set the `ApplyToDerivedTypes` property of the style:
 
 ```xaml
 <Style TargetType="Page" ApplyToDerivedTypes="True">
@@ -134,7 +134,7 @@ This will set the style for our launcher page, and any other pages, regardless o
 
 One last style that we want to create is a style that we can use when we want to use our custom font for labels. For most cases, we want the system default font for easy-to-read text. But, in some cases, such as for the title text or buttons, we want to use the custom font.
 
-In this case, we create a style that has to be explicitly attached to an element.
+In this case, we create a style that has to be explicitly attached to a control.
 
 ```xaml
 <Style x:Key="FancyFontLabelStyle" TargetType="Label">
@@ -142,7 +142,7 @@ In this case, we create a style that has to be explicitly attached to an element
 </Style>
 ```
 
-To actually use the style, we have to set the `Style` property of an element:
+To actually use the style, we have to set the `Style` property of a control:
 
 ```xaml
 <Label Style="{StaticResource FancyFontLabelStyle}" />
@@ -160,6 +160,6 @@ Markup extensions let the XAML engine know that it needs to look up the value at
 
 > Data bindings are also markup extensions. Just like with resources, the values are retrieved from some object - called the view model.
 
-There is another type of resource markup extension, and that is the `DynamicResource`. This is very similar to the `StaticResource`, in that it loads a value from the resources. However, unlike the `StaticResource` which only ever loads once, the `DynamicResource` will watch the resources for changes and automatically update the element if it does.
+There is another type of resource markup extension, and that is the `DynamicResource`. This is very similar to the `StaticResource`, in that it loads a value from the resources. However, unlike the `StaticResource` which only ever loads once, the `DynamicResource` will watch the resources for changes and automatically update the control if it does.
 
 > You can read more about markup extensions [here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/xaml-markup-extensions) and [here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/markup-extensions/consuming).

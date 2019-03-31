@@ -1,8 +1,8 @@
-This section is going to show how we can talk to the code behind from XAML as well as the other way around. Before we look at more advanced things like data bindings, we need to understand how an action in the XAML reaches the code, and how a change in the code updates the screen.
+This section is going to show how we can talk to the code behind from XAML as well as the other way around. Before we look at more advanced things like data bindings, we need to understand how an action in the XAML reaches the code, and how a change in the code updates the page.
 
 ## Responding to events from XAML
 
-One of the most common things that we would want to do is to respond when the user does something on the screen. For example, when the user taps a button.
+One of the most common things that we would want to do is to respond when the user does something on the page. For example, when the user taps a button.
 
 Let's start from that. We are going to listen for when the user taps the "play" button and pop up a message saying that it is coming soon.
 

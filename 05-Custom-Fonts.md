@@ -21,7 +21,7 @@ With my font named `EraserRegular.ttf`, I add it to each platform project:
 
 ## Consuming the custom font
 
-When setting the font family for a element, we will use a different value depending on the platform.
+When setting the font family for a control, we will use a different value depending on the platform.
 
  * **Android**  
    Refer to the font by it's file name then font name:  
@@ -53,7 +53,7 @@ This is the most verbose form of selecting a different value, but is the most po
 </OnPlatform>
 ```
 
-We can use this as a single value to both element properties as well as style setters:
+We can use this as a single value to both control properties as well as style setters:
 
 ```xaml
 <Style x:Key="FancyFontLabelStyle" TargetType="Label">

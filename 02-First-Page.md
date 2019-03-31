@@ -2,11 +2,11 @@ This next section is getting to know some of the basics of Xamarin.Forms and cre
 
 ## Creating the first page
 
-For the very first page, we don't actually need to create it as there is already the default template page. But, we still need to customize it for the launch screen.
+For the very first page, we don't actually need to create it as there is already the default template page. But, we still need to customize it for the launch page.
 
-Just like with WPF and UWP, Xamarin.Forms uses XAML to construct screens. This is not required as screens can also be built using code, but it is faster and easier to use XAML. And, we get the ability to have a preview as we work.
+Just like with WPF and UWP, Xamarin.Forms uses XAML to construct pages. This is not required as pages can also be built using code, but it is faster and easier to use XAML. And, we get the ability to have a preview as we work.
 
-For the first screen, we want to create a simple screen with a title and two buttons. One to start a game and the other to see stats and scores.
+For the first page, we want to create a simple page with a title and two buttons. One to start a game and the other to see stats and scores.
 
 > You can [read more about creating UIs in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface). There is also [information about XAML](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/). All the [documentation for Xamarin.Forms is can be found here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/).
 
@@ -26,9 +26,9 @@ To start off, delete all the elements in the file except the root element of `<C
 
 There are 3 main parts to this:
 
- 1. The `<ContentPage>` elements to indicate we want a new page that can host some kind of content
- 2. The 3 `xmlns` attributes to let the XAML engine, which is an XML engine, understand the actual code
- 3. The `x:Class` attribute to let the XAML know what C# type this XAML represents
+ 1. The `<ContentPage>` element indicates we want a new page that can host some kind of content
+ 2. The 3 `xmlns` attribute lets the XAML engine, which is an XML engine, understand the actual code
+ 3. The `x:Class` attribute lets the XAML know what C# type this XAML represents
 
 ### The first few controls
 
@@ -36,10 +36,10 @@ Before we add any controls, we need to decide on some layout logic. There are a 
 
 > You can [read more about layouts in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
 
-For our game, the launch screen is very simple as we are basically going to have just three controls. These controls are going to be in a vertical stack, with a bit of padding between each control. As a result, the best option for this screen will be to use a `StackLayout` that is centered on the screen.
+For our game, the launch page is very simple as we are basically going to have just three controls. These controls are going to be in a vertical stack, with a bit of padding between each control. As a result, the best option for this page will be to use a `StackLayout` that is centered on the page.
 
 <p align="center">
-<img width="220" src="images/02-main-screen.png" />
+<img width="220" src="images/02-main-page.png" />
 </p>
 
 ```xaml
@@ -68,17 +68,17 @@ Just like with XAML elements, a UI is a hierarchical system. This means, that co
 
 In this example, we have one container `<StackLayout>` element with three children: `<Label>`, `<Button>` and `<Button>`. So, let's go through all the everything.
 
-The first element is the `<StackLayout>`. This tells the app to draw all the children in a list or stack. We have specified a `Padding` of 20, which means that we want the controls to have 20 pixels of space from the outside edges. The `Spacing` of 20 also works with spaces, but this is the space between each child control. Finally, the `VerticalOptions` and `HorizontalOptions` request that the entire set of controls be centered on the screen both horizontally as well as vertically.
+The first element is the `<StackLayout>`. This tells the app to draw all the children in a list or stack. We have specified a `Padding` of 20, which means that we want the controls to have 20 pixels of space from the outside edges. The `Spacing` of 20 also works with spaces, but this is the space between each child control. Finally, the `VerticalOptions` and `HorizontalOptions` request that the entire set of controls be centered on the page both horizontally as well as vertically.
 
-The next control is the `<Label>` which represents plain text on the screen (which is set via the `Text` property). We have specified a `FontSize` of 60. This means that the text height will be 60 pixels. We have also used `HorizontalOptions` to request that the text be centered horizontally. The last property is the `Margin` which controls additional spacing between this control and the surrounding ones. A value of `0,0,0,10` means that we want to add additional spacing of 0 pixels to the left, 0 pixels to the top, 0 pixels to the right, but 10 pixels to the bottom. This effectively a bit more spacing between this label and the next button.
+The next control is the `<Label>` which represents plain text on the page (which is set via the `Text` property). We have specified a `FontSize` of 60. This means that the text height will be 60 pixels. We have also used `HorizontalOptions` to request that the text be centered horizontally. The last property is the `Margin` which controls additional spacing between this control and the surrounding ones. A value of `0,0,0,10` means that we want to add additional spacing of 0 pixels to the left, 0 pixels to the top, 0 pixels to the right, but 10 pixels to the bottom. This effectively a bit more spacing between this label and the next button.
 
 The last two controls are the `<Button>`s. They both have the same properties, but with slightly different values. The `Text` property describes the contents of the button, and uses the `FontSize` to control the size of the text. There is also the `HorizontalOptions` that centers the button. The `WidthRequest` property specifies the width of the button in pixels. This allows us to directly control the size of the button. Similarly, the `HeightRequest` property controls the height of the button.
 
-And that is basically it for creating screens in XAML. For more complex screens, all we do is use more controls as well different layouts.
+And that is basically it for creating pages in XAML. For more complex pages, all we do is use more controls as well different layouts.
 
 ### Complex property values
 
-In our simple screen that we are building, we have only a few properties with a few simple values. Take, for example, the `<Label>` with the `Text` property:
+In our simple page that we are building, we have only a few properties with a few simple values. Take, for example, the `<Label>` with the `Text` property:
 
 ```xaml
 <Label Text="Tic Tac Toe" />
