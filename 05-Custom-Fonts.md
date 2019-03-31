@@ -39,7 +39,7 @@ The Xamarin.Forms XAML can also handle this type of scenario. Typical XAML platf
 
 Regardless of the way in which we consume the font, we do have to keep in mind that different fonts have different sized characters - even if the font size is the same.
 
-> For our game, I had to drop the font size a bit as well as remove the bold. This font has larger characters the the default, and only supports "regular" text.
+> For our game, I had to drop the font size a bit as well as remove the bold. This font has larger characters than the default, and only supports "regular" text.
 
 ### Using the `<OnPlatform>` element
 

@@ -128,6 +128,20 @@ For the page background, we also want to override the default color. We could co
 
 This will set the style for our launcher page, and any other pages, regardless of the page type.
 
+One last optimization that we can do is to extract the colors from the styles and move them into their own resource. This way, all our colors are together, and the styles just use them.
+
+```xaml
+<Color x:Key="AlmostBlack">#212121</Color>
+<Color x:Key="AlmostWhite">#FAFAFA</Color>
+<Color x:Key="DefaultBlue">#03A9F4</Color>
+
+<Style TargetType="Button">
+    <Setter Property="TextColor" Value="{StaticResource AlmostWhite}" />
+    <Setter Property="BackgroundColor" Value="{StaticResource DefaultBlue}" />
+    <Setter Property="CornerRadius" Value="6" />
+</Style>
+```
+
 > You can [read more about implicit styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/implicit) in the docs.
 
 ### Explicit styles
