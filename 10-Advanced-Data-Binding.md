@@ -1,0 +1,149 @@
+In this section we will look at doing more complex data binding. We will look at passing parameters to commands, binding to elements in collections and binding to nested objects. We will also look at using converters to format the data from the view model into a format that will look best in the page.
+
+## Command parameters
+
+Our tic-tac-toe game is coming along nicely, but we are still missing the main part. The board. Even though it is on the screen and we can tap the squares, we still are not placing any marks.
+
+If we were to try and implement the logic to place an X or an O on the board, we will find that we have no real idea what button was tapped. We need a way for the page to pass some additional information to the view model.
+
+To do this, we can make use of parameters, or more specifically, command parameters. These are provided by the `CommandParameter` property of the buttons. This property can be any value we choose as it is just used by the command.
+
+In our case, we can use the index of the button so we can know which button was tapped. So, for the top left button, we have a value of "0". For the top right button, we have a value of "2".
+
+So, if we are to take the top left button, we will now have an additional `CommandParameter` property:
+
+```xaml
+<Button Grid.Row="0" Grid.Column="0" d:Text="X"
+        Command="{Binding MakeMoveCommand}"
+        CommandParameter="0" />
+```
+
+We can do the same for all the buttons until we have nine buttons, each with a command parameter value of "0" to "8".
+
+This is all we have to do to add parameters to commands in the XAML, but we need to update our command in the view model to receive these values. This is pretty simple to do, we need to use the generic `Command<T>` instead of the non-generic `Command`:
+
+```csharp
+MakeMoveCommand = new Command<string>(OnMakeMove);
+```
+
+> We use a `T` of `string` because the value that is coming from the XAML is actually string.
+
+When we do this, we also have to update the `OnMakeMove` method to now have a parameter of `string`:
+
+```csharp
+private void OnMakeMove(string index)
+{
+    // ...
+}
+```
+
+If we run the game now with a breakpoint in this method, we will see that we get different index values depending on which button we tap.
+
+## Binding to nested or child objects
+
+In our previous data bindings, we bound directly to a property on the view model. This is typically what we would do, but in some cases the object is a complex object or has complex properties.
+
+In our game, this is the `Board` property. We want to bind each button to a particular element in the array. This is actually quite simple to do, we just specify the index in the binding:
+
+```xaml
+<Button Text="{Binding Board[0]}" />
+```
+
+The XAML engine will now bind to the first element in the `Board` property of the view model. This also works for all types of properties on the `Board` property. We could even bind to the `Length` property of the array:
+
+```xaml
+<Button Text="{Binding Board.Length}" />
+```
+
+> If the `Length` property was a bindable object, then any changes to that property would update the button's text.
+
+In our game, we want to add a binding from the `Text` property of the buttons to each element in the array.
+
+> If we are using the previewer, we won't see any changes to the preview because the previewer does not know what type of view model we are using. In the page, we specified our `GameViewModel`. If we do that in the view, we will override the object from the page and end up with multiple view models. We can actually use design-time data to specify the view model:
+> ```xaml
+> <d:ContentView.BindingContext>
+>     <local:GameViewModel />
+> </d:ContentView.BindingContext>
+> ```
+
+## Value converters
+
+When we run the game, we can see that there is now text (a "0") on each of the buttons. This is not exactly what we want, but we are close.
+
+> The value we see is the number zero "0" and not the letter "O" because the array elements are enum values, which are technically integer constants.
+
+<p align="center">
+<img width="220" src="images/10-bound-buttons.png" />
+</p>
+
+To remove the zeros, and to use the correct symbol, we can use a value converter. Value converters are little pieces of logic that runs when the XAML engine wants to update the value of a control on the screen, or when it is going to send a value to the view model.
+
+In our case, we want to convert the enum value from the "Nobody", "X" and "O" values (which are "0", "1", and "2" respectively) to a nice string: "", "X" and "O". We essentially want to use an empty string when there is no player, and then the correct player's mark when there is.
+
+Value converters are simple classes that implement the `IValueConverter` interface. We, we can add a new class to our project and add the interface:
+
+```csharp
+public class PlayerConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+    }
+}
+```
+
+This interface has two methods: `Convert` and `ConvertBack`. `Convert` is executed when the data is going from the source to the destination, and in our case, from the view model to the view. `ConvertBack` is in the opposite direction.
+
+Both methods are useful if we have a two-way binding. But in our case, we just have a one-way binding so we aren't going to use the `ConvertBack` method and can just throw.
+
+In the `Convert` method, we want to convert `Player` enum value to the string we want to see on the board. To do this, we convert the `X` and `O` values to strings, and the rest we just return an empty string. This way the board will be empty unless there is a specific mark there.
+
+```csharp
+public class PlayerConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var player = (Player)value;
+        if (player == Player.X || player == Player.O)
+            return player.ToString();
+
+        return string.Empty;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotSupportedException();
+    }
+}
+```
+
+### Using value converters in XAML
+
+To use our in this new value converter, we first need to add it to the XAML resources. This is so that we can re-use the same converter for all the buttons. We can either add it to the board view's resources, the page's resources or the app's resources. Since we might be using this in multiple pages, we will add it to the app's resources:
+
+```xaml
+<local:PlayerConverter x:Key="PlayerConverter" />
+```
+
+> The type name and they key do not have to be the same, but we are just using the same value in this case.
+
+To actually use this in a binding, we can set the `Converter` property of the `Binding` markup extension. If we go back to the first button in our game board, we can see what the new binding will look like:
+
+```xaml
+<Button Text="{Binding Board[0], Converter={StaticResource PlayerConverter}}" />
+```
+
+Just like control properties, we can use resources in our markup extension properties. This allows us to only have a single converter in memory, and all the buttons use the same one.
+
+We can now add this converter to all the buttons. When we do that and run the game, we can see that the buttons are now all blank - which is what we want:
+
+<p align="center">
+<img width="220" src="images/10-converters.png" />
+</p>
+
+## Updating the board array
+
+<!-- TODO: add this -->

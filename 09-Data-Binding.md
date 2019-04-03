@@ -65,7 +65,7 @@ public class GameViewModel
 
 In this view model, we have one command, `MakeMoveCommand`, and four properties: `Board`, `CurrentPlayer`, `Winner` and `State`. The command uses a special type `ICommand` that the page can use to talk back to the view model.
 
-## Data binding
+## Property binding
 
 Once we have our view model created, we can start adding the bindings to the view. The first thing we do is let the page know what view model to use. And, to do this, we set the `BindingContext` property of the page:
 

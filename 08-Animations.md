@@ -155,3 +155,36 @@ private void OnPageSizeChanged(object sender, EventArgs e)
     boardView.HeightRequest = minSize;
 }
 ```
+
+## Adding polish to the game page
+
+For the most part, our game looks pretty nice on Android, but for iOS, a few things need tweaking. This is because the iOS system does things a little differently and has a different UI structure.
+
+The two things we will be fixing is the "safe areas" on iOS and the intro animation.
+
+### iOS safe areas
+
+If we navigate to our game page on an iPhone X, then we will see that the "back" button is under the status bar and the "current player" label is under the "home button".
+
+We can fix this by using iOS platform specifics. Platform specifics are ways in which we can customize our apps and games for a specific platform. In this case, only iOS has the need to adjust the layout of controls, so we use the iOS platform-specific to set a property that only iOS will look at.
+
+In order to use this property, we will need a new XML namespace in our game page:
+
+```xaml
+<ContentPage xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core" />
+```
+
+Once we have the namespace, we can use the `Page.UseSafeArea` attached property to let iOS know that it needs to move the controls:
+
+```xaml
+<ContentPage ios:Page.UseSafeArea="true" />
+```
+
+<p align="center">
+<img width="220" src="images/08-ios-before-safe.png" />
+<img width="220" src="images/08-ios-after-safe.png" />
+</p>
+
+> You can [read more about safe areas](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/ios/page-safe-area-layout) and [platform specifics](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/platform-specifics) in the docs.
+
+<!-- TODO: add a bit that prevents the `OnPageSizeChanged` logic from running until after the zoom animation is complete -->

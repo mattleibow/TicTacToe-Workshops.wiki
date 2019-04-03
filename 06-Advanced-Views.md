@@ -112,7 +112,7 @@ If we add the box, they will only be able to fit into one cell by default. To ma
 If we were to look at this view now, we will see that we have huge blue buttons and no lines. This is because the buttons are using the global style we set, and the lines have no size or color yet.
 
 <p align="center">
-<img width="220" src="images/07-simple-grid.png" />
+<img width="220" src="images/06-simple-grid.png" />
 </p>
 
 ### Styling the buttons and lines
@@ -151,7 +151,7 @@ Now that we have our dictionary, we can use implicit styles to style all the but
 ```
 
 <p align="center">
-<img width="220" src="images/07-styled-grid.png" />
+<img width="220" src="images/06-styled-grid.png" />
 </p>
 
 ### Adding design-time data
@@ -191,5 +191,5 @@ When we do this, we can see that the text is a bit small on the buttons. Because
 The Xamarin.Forms Previewer now has a useful preview of what the control will look like at runtime:
 
 <p align="center">
-<img width="220" src="images/07-final-grid.png" />
+<img width="220" src="images/06-final-grid.png" />
 </p>

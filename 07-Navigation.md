@@ -21,10 +21,11 @@ We should now have a new page, and you can go ahead and remove the default templ
 
 Building this page is fairly straight forward, using what we learnt in the previous sections. We can construct the page using various layouts and controls.
 
-Our page is going to have two main areas:
+Our page is going to have three main areas:
 
  1. A game board from a grid of buttons
  1. An "I give up!" button to take us back to the launcher page
+ 1. A small label that will show who needs to play
 
 But, before we actually go ahead and create the page, let's have a look at how we can get to this page from the launcher page.
 
@@ -32,7 +33,7 @@ But, before we actually go ahead and create the page, let's have a look at how w
 
 ## Basic navigation
 
-If we have a look at the app's code behind (`App.xaml.cs`), we can see that the launcher page is set as the main page in the constructor:
+If we have a look at the game's code behind (`App.xaml.cs`), we can see that the launcher page is set as the main page in the constructor:
 
 ```csharp
 public App()
@@ -78,7 +79,7 @@ private async void OnBackClicked(object sender, EventArgs e)
 
 We are using an overload of the `DisplayAlert` method that we used to show the "in progress" message on the launcher page. This overload takes an additional parameter and returns a `Task<bool>` which we can use to determine if the user tapped the "yes" button or the "no" button.
 
-> The navigation that we are using here is not typically used in apps as it involves overriding some default functionality. However, for this game, we do not want any other chrome (such as tabs or navigation bars) on the launcher and game pages. _We are going to use the other navigation types for the scores page._
+> The navigation that we are using here is not typically used in apps as it involves overriding most of the default functionality. We will be changing this later.
 
 ### Intercepting the back button presses
 
@@ -113,20 +114,16 @@ private async void DoGoBack()
 ```
 
 <p align="center">
-<img width="220" src="images/06-back-button.gif" />
+<img width="220" src="images/07-back-button.gif" />
 </p>
 
-## System navigation paradigms
+## Navigation pages
 
-Although we now have what we want for our game, we also need to know about other navigation paradigms. Because the game's `MainPage` is set to a `ContentPage` directly, it does not get any of the typical "chrome".
-
-### Navigation pages
-
-The first type of navigation we will look at is the use of the `NavigationPage`. To use this page, we don't actually change our page type, rather we "wrap" the page in a `NavigationPage`.
+The first type of navigation we will look at is the use of the `NavigationPage`. This is what we will be using in the final game. To use this page, we don't actually change our page type, rather we "wrap" the page in a `NavigationPage`.
 
 Instead of changing the `MainPage` directly, we use the `Navigation` property of all pages to request types of navigation. If we want to go to a page, we use the `PushAsync` method. When we want to go back, we use the `PopAsync` method.
 
-To test out the navigation using the `NavigationPage`, we need to change two lines that directly change the `MainPage` of the app. This is because we want to use the default system implementation of navigation. The first thing to change is to change the `OnPlayClicked` method of the launcher page:
+To switch to navigation using the `NavigationPage`, we need to change two lines that directly change the `MainPage` of the app. This is because we want to use the default system implementation of navigation. The first thing to change is to change the `OnPlayClicked` method of the launcher page:
 
 ```csharp
 // App.Current.MainPage = new GamePage();
@@ -140,7 +137,7 @@ And similarly the `DoGoBack` method of the game page:
 Navigation.PopAsync();
 ```
 
-Finally, to make all the navigation actually work, we change the constructor in the `App.xaml.cs` to "wrap" the launcher page in a `NavigationPage`, and pass the launcher page as a parameter:
+Finally, to make all the navigation actually work, we change the constructor in the `App.xaml.cs` file to "wrap" the launcher page in a `NavigationPage`, and pass the launcher page as a parameter:
 
 ```csharp
 public App()
@@ -152,12 +149,24 @@ public App()
 ```
 
 <p align="center">
-<img width="220" src="images/06-back-navigation.gif" />
+<img width="220" src="images/07-back-navigation.gif" />
 </p>
 
-> If you have a look at the screenshot, you can see a thick blue navigation bar at the top of both pages. This is where the page title and navigation buttons would be. But, because we don't want to use this bar, we will make use of the basic navigation instead.
+If we run the game, we can see a thick blue navigation bar at the top of both pages. This is where the page title and navigation buttons would be. But, because we don't want this bar, we can just hide it.
+
+To hide the navigation bar, we can make use of an attached property on the pages where we don't want the bar. So, in our game, we will add the `NavigationPage.HasNavigationBar` attached property to the launcher page and the game page:
+
+```xaml
+<ContentPage NavigationPage.HasNavigationBar="False" />
+```
+
+When we run the game, we can see that the navigation bar is gone and we have a full screen to ourselves:
 
 > You can [read more about navigation pages](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/hierarchical) in the docs.
+
+## System navigation paradigms
+
+Although we now have what we want for our game, we also need to know about other navigation paradigms.
 
 ### Master-detail pages
 
@@ -174,7 +183,7 @@ MainPage = new MasterDetailPage
 ```
 
 <p align="center">
-<img width="220" src="images/06-master-detail.gif" />
+<img width="220" src="images/07-master-detail.gif" />
 </p>
 
 > You can [read more about master-detail pages](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/master-detail-page) in the docs.
@@ -195,7 +204,7 @@ MainPage = new TabbedPage
 ```
 
 <p align="center">
-<img width="220" src="images/06-tabbed-page.gif" />
+<img width="220" src="images/07-tabbed-page.gif" />
 </p>
 
 > You can [read more about tabbed pages](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/tabbed-page) in the docs.
