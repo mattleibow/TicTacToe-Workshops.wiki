@@ -2,9 +2,9 @@ This section is going to show how we can talk to the code behind from XAML as we
 
 ## Responding to events from XAML
 
-One of the most common things that we would want to do is to respond when the user does something on the page. For example, when the user taps a button.
+One of the most common things that we would want to do is to respond when the player does something on the page. For example, when the player taps a button.
 
-Let's start from that. We are going to listen for when the user taps the "play" button and pop up a message saying that it is coming soon.
+Let's start from that. We are going to listen for when the player taps the "play" button and pop up a message saying that it is coming soon.
 
 First things first, we need to hook up the `Clicked` event of the button to a method we want to call. This we do in the XAML by doing the same thing we would do when setting a property:
 

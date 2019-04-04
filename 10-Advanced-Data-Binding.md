@@ -153,7 +153,7 @@ In order to have the board update, we just need to add a few lines of code to th
 ```csharp
 private void OnMakeMove(string indexString)
 {
-    if (State != GameState.InProgress)
+    if (State == GameState.GameOver)
         return;
 
     if (!int.TryParse(indexString, out var index))

@@ -12,7 +12,7 @@ If we were to run the game now, we can see that they are very different. iOS doe
 
 The first thing we are going to look at is making the buttons appear more beautiful. We need to do this as each platform actually renders them very differently.
 
-This difference is great if we are going for a truly native look and feel. But, for our game, we want to have the buttons to be consistent so the user knows where to tap. Also, because we have so few controls, we are going to be using the buttons and text to add more color and variety to the page as it is quite dull now.
+This difference is great if we are going for a truly native look and feel. But, for our game, we want to have the buttons to be consistent so the player knows where to tap. Also, because we have so few controls, we are going to be using the buttons and text to add more color and variety to the page as it is quite dull now.
 
 Another thing that we might want to do is make sure we don't use pure black (#000000) or pure white (#FFFFFF) as those colors are very harsh and take away from the friendly atmosphere of the game. As a result, we want to pick an almost white and almost black for the text/backgrounds.
 

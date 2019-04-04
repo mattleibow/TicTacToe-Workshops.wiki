@@ -64,7 +64,7 @@ The first thing we can do is add a button to the game page that will take us bac
         HorizontalOptions="Center" VerticalOptions="Center" />
 ```
 
-And, like any good game, we should first confirm this (the user might be so excited to play that they just hit the back button accidentally). To do this check, we can make use of the alert again:
+And, like any good game, we should first confirm this (the player might be so excited to play that they just hit the back button accidentally). To do this check, we can make use of the alert again:
 
 ```csharp
 private async void OnBackClicked(object sender, EventArgs e)
@@ -77,7 +77,7 @@ private async void OnBackClicked(object sender, EventArgs e)
 }
 ```
 
-We are using an overload of the `DisplayAlert` method that we used to show the "in progress" message on the launcher page. This overload takes an additional parameter and returns a `Task<bool>` which we can use to determine if the user tapped the "yes" button or the "no" button.
+We are using an overload of the `DisplayAlert` method that we used to show the "in progress" message on the launcher page. This overload takes an additional parameter and returns a `Task<bool>` which we can use to determine if the player tapped the "yes" button or the "no" button.
 
 > The navigation that we are using here is not typically used in apps as it involves overriding most of the default functionality. We will be changing this later.
 

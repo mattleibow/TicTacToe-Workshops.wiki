@@ -85,7 +85,7 @@ if (Board.All(p => p != Player.Nobody))
     return Player.Nobody;
 ```
 
-## Integrating the endgame detection with the board
+### Integrating the endgame detection with the board
 
 We now have the single method that we can use to detect when the game is over. To integrate this will the board, we need to make a few small changes to the `OnMakeMove` method of the view model.
 
@@ -116,4 +116,74 @@ If we play the game now, we can see that as soon as there is a winner or tie, th
 <p align="center">
 <img width="220" src="images/11-first-win.gif" />
 <img width="220" src="images/11-first-draw.gif" />
+</p>
+
+## Using endgame detection to improve experience
+
+Now that our game can detect when a game is over, we can use this feature to improve other areas of the game. Because we have more information about the state of the game, we can make better choices.
+
+### Improving the "go back" experience
+
+You may have noticed that every time you want to go back to the launcher page, you have to deal with a popup. This is getting annoying, isn't it.
+
+Well, now we are going to do something about this. In a typical system, we want to make sure that the player does not lose any progress. But, we only really need to do this if the player has made some progress. We also don't need a popup if the player is finished the game.
+
+So, the first thing to do is to add a new state to the game. The "not started yet" state. This is as simple as adding a new enum value to `GameState` as the new default:
+
+```enum
+public enum GameState
+{
+    NotStarted,
+    InProgress,
+    GameOver
+}
+```
+
+Next, we must make sure to update the logic in the `OnMakeMove` method of the view model. What we want to do now is if the game is not over, then we should mark it is in progress. This means that until the player makes the first move, the game is not started. As soon as a move is made, then we transition to an in progress game. And, when we detect an endgame, we move to the game over state:
+
+```csharp
+var possible = DetectGameOver();
+if (possible != null)
+{
+    State = GameState.GameOver;
+    // ...
+}
+else
+{
+    State = GameState.InProgress;
+    // ...
+}
+```
+
+Now that we have this logic in place, we can go to the code behind of the game page `GamePage.xaml.cs` to add the checks before showing the confirmation popup.
+
+The first ting we need is the view model from the page. We know that we set the `BindingContext` of the page in the XAML:
+
+```xaml
+<ContentPage.BindingContext>
+    <local:GameViewModel />
+</ContentPage.BindingContext>
+```
+
+This means that we can also access the value in the code behind by using that same property. As this property has a type of `object`, we can add a new private property to the page, in the code behind, to make access to it easier:
+
+```csharp
+private GameViewModel ViewModel => BindingContext as GameViewModel;
+```
+
+Finally, we can go to the `DoGoBack` method and update it to first check the game state before showing the confirmation popup.
+
+```csharp
+var inProgress = ViewModel.State == GameState.InProgress;
+
+if (!inProgress || await DisplayAlert(...))
+{
+    await Navigation.PopAsync();
+}
+```
+
+If we run the game now, we can see that the popup only shows if the game has started, but not yet over.
+
+<p align="center">
+<img width="220" src="images/11-update-popup.gif" />
 </p>
