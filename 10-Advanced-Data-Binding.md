@@ -31,7 +31,7 @@ MakeMoveCommand = new Command<string>(OnMakeMove);
 When we do this, we also have to update the `OnMakeMove` method to now have a parameter of `string`:
 
 ```csharp
-private void OnMakeMove(string index)
+private void OnMakeMove(string indexString)
 {
     // ...
 }
@@ -146,4 +146,34 @@ We can now add this converter to all the buttons. When we do that and run the ga
 
 ## Updating the board array
 
-<!-- TODO: add this -->
+At this point in our game, we can see that our commands are working and the player is changing. But, no marks are being placed on the board.
+
+In order to have the board update, we just need to add a few lines of code to the `OnMakeMove` in the view model. We need to first parse the string and then make sure that is is a valid position. After that, we check that the board square is empty, and if it is, we can update the array. The last thing to do is to let the bindings know that the array has changed using the `OnPropertyChanged` method:
+
+```csharp
+private void OnMakeMove(string indexString)
+{
+    if (!int.TryParse(indexString, out var index))
+        return;
+
+    if (State != GameState.InProgress)
+        return;
+
+    if (index < 0 || index >= Board.Length)
+        return;
+
+    if (Board[index] != Player.Nobody)
+        return;
+
+    Board[index] = CurrentPlayer;
+    OnPropertyChanged(nameof(Board));
+
+    CurrentPlayer = CurrentPlayer == Player.X
+        ? Player.O
+        : Player.X;
+}
+```
+
+Even though we update the array `Board[index] = CurrentPlayer`, there is no way that the view will know as a simple array does not implement the `INotifyPropertyChanged` interface.
+
+As a result, we have to manually invoke `OnPropertyChanged`. When we do so, we also have to pass in the name of the property that is updated. This is because the `OnPropertyChanged` method will try and determine what property called this method. It will find that it is a method named `OnMakeMove` which doesn't mean anything to the bindings. Thus, we have to explicitly set it.

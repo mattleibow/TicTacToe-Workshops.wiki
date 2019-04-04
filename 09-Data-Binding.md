@@ -196,7 +196,7 @@ If we run the game now, we will see that as we tap on the board, the current pla
 
 This would work fine for us, but we can do a little better. Instead of implementing this ourselves, we can use a type that Xamarin.Forms already provides. This type is the `BindableObject` class. It already implements the `INotifyPropertyChanged` interface and gives us a much shorter way to fire the event using a new method named `OnPropertyChanged`.
 
-> This method is a special method that does not require us to pass the name of the property that was changed because it can figure it out automatically.
+> This method is a special method that does not require us to pass the name of the property that was changed because it can figure it out automatically by looking at the name of the property it is used in.
 
 So, if we go back and delete the interface and event and then change the view model's base type to `BindableObject`, we can update our property to:
 
