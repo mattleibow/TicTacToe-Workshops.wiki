@@ -22,7 +22,7 @@ AppCenter.Start(
 The app secrets are located on the "Settings" page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select "Copy app secret". Each app has a unique secret.
 
 <p align="center">
-<img src="images/11-copy-app-secrets.gif" />
+<img src="images/12-copy-app-secrets.gif" />
 </p>
 
 That is it! We can now run our game and watch as the data reaches the analytics portal.
@@ -65,9 +65,13 @@ catch (Exception ex)
 If we head to the portal, we can see our crash and our error that we sent.
 
 <p align="center">
-<img src="images/11-crash-error.gif" />
+<img src="images/12-crash-error.gif" />
 </p>
 
 > Make sure to remove the exception from the code before continuing.
 
 ## Reporting events
+
+<p align="center">
+<img src="images/12-start-analytics.gif" />
+</p>

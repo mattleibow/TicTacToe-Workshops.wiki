@@ -153,12 +153,11 @@ In order to have the board update, we just need to add a few lines of code to th
 ```csharp
 private void OnMakeMove(string indexString)
 {
-    if (!int.TryParse(indexString, out var index))
-        return;
-
     if (State != GameState.InProgress)
         return;
 
+    if (!int.TryParse(indexString, out var index))
+        return;
     if (index < 0 || index >= Board.Length)
         return;
 
@@ -177,3 +176,11 @@ private void OnMakeMove(string indexString)
 Even though we update the array `Board[index] = CurrentPlayer`, there is no way that the view will know as a simple array does not implement the `INotifyPropertyChanged` interface.
 
 As a result, we have to manually invoke `OnPropertyChanged`. When we do so, we also have to pass in the name of the property that is updated. This is because the `OnPropertyChanged` method will try and determine what property called this method. It will find that it is a method named `OnMakeMove` which doesn't mean anything to the bindings. Thus, we have to explicitly set it.
+
+> We don't have to worry about `CurrentPlayer` as it has it's own setter which handles the bindings.
+
+When we run our game, we can see that we can almost play tic-tac-toe - even if it can't detect wins or understand the game is over.
+
+<p align="center">
+<img width="220" src="images/10-update-board.gif" />
+</p>
