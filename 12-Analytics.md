@@ -19,13 +19,19 @@ AppCenter.Start(
     typeof(Analytics), typeof(Crashes));
 ```
 
-The app secrets are located on the "Settings" page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select "Copy app secret". Each app has a unique secret.
+The app secrets are located on the "Settings" page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select "Copy app secret".
+
+> Each app has a unique secret, so be sure to copy them from each app.
 
 <p align="center">
 <img src="images/12-copy-app-secrets.gif" />
 </p>
 
 That is it! We can now run our game and watch as the data reaches the analytics portal.
+
+<p align="center">
+<img src="images/12-start-analytics.gif" />
+</p>
 
 > You can [read more about the App Center SDK](https://docs.microsoft.com/en-us/appcenter/sdk) in the docs.
 
@@ -39,9 +45,9 @@ For this test, we are going to throw an exception when we tap the "play" button 
 throw new Exception("Testing! Testing! 1! 2! 3!");
 ```
 
-When we run our game and tap the "play" button, the app will crash. If we go to the App Center portal, we can see our crash along with some details.
+When we run our game and tap the "play" button, the game will crash. If we go to the App Center portal, we can see our crash along with some details.
 
-> Keep in mind that the app has to be re-launched in order to actually send the crash to the server. And, it may take a few minutes to appear.
+> Keep in mind that the game has to be re-launched in order to actually send the crash to the server. And, it may take a few minutes to appear.
 
 We can also test error reporting. This is when we catch the exception and then log it on the server. To do this, we can wrap the exception in a try/catch block and send it to the server with `Crashes.TrackError` method:
 
@@ -70,8 +76,39 @@ If we head to the portal, we can see our crash and our error that we sent.
 
 > Make sure to remove the exception from the code before continuing.
 
+> You can [read more about crash and error reporting](https://docs.microsoft.com/en-us/appcenter/sdk/crashes/xamarin) in the docs.
+
 ## Reporting events
 
+We can also track events that we are interested in. These events can be used to provide information on how the game is actually used so we can improve the game.
+
+We don't have that many events right now, but we will be adding more later. However, we can add two important metrics:
+
+ * How many times the player starts a new game
+ * How many times the player leaves a game, and the state of the game that was left
+
+Although the first metric is not as important, it will let us know if there are fewer users starting a new game over time. The second metric is quite important as we will see why players are leaving the game. If a player leaves the game before it starts, it might be because they made a mistake or aren't sure how to play. If they leave when the game is in progress, it might be because they aren't finding the game interesting enough to complete. And if they leave when the game is over, it is because they might want to start again.
+
+Tracking events is actually quite easy, and involves just a single line of code. So, to track a navigation to the game page, we add the `TrackEvent` method to the `OnPlayMethod` of the launcher page
+
+```csharp
+Analytics.TrackEvent("Navigate to game page");
+```
+
+On the other side, we want to add an event when the player goes back. But, we also want to track the state of the game. We can do this by passing a dictionary to the method. To track this event, we can add it to the `DoGoBack` method of the game page:
+
+```csharp
+var properties = new Dictionary<string, string>
+{
+    { "Game state", ViewModel.State.ToString() },
+};
+Analytics.TrackEvent("Go back to launcher page", properties);
+```
+
+We can now run the game a few times and play a few games. If we leave the game page a couple of times when the game hasn't started or finished, we can see these different events in the portal.
+
 <p align="center">
-<img src="images/12-start-analytics.gif" />
+<img src="images/12-events.gif" />
 </p>
+
+> You can [read more about analytics and event tracking](https://docs.microsoft.com/en-us/appcenter/sdk/analytics/xamarin) in the docs.
