@@ -187,3 +187,180 @@ If we run the game now, we can see that the popup only shows if the game has sta
 <p align="center">
 <img width="220" src="images/11-update-popup.gif" />
 </p>
+
+### Improving the board to show the winning moves
+
+One of the last few things to improve in our game is to show everyone which squares make up the winning row, column or diagonal. This is fairly easy to do as we can just modify the endgame detection function to additionally return the winning positions.
+
+In order to display this information, we need a way for each square to show the current player as well as if it is part of a winning line. We could create a new type with multiple properties, but we could also go the simple way and make use of the numeration that we already have.
+
+Currently, the enumeration is basically a single value constant. But, we can convert this into a flags enumeration. This means that the value could be none, one or more values. This is easy to do as we just need to adjust the values so they don't overlap:
+
+```csharp
+[Flags]
+public enum Player
+{
+    Nobody = 0,
+    X = 1 << 0,
+    O = 1 << 1,
+    IsWinner = 1 << 2
+}
+```
+
+We also need to update the `PlayerConverter` to no longer check for exact matches, but whether the square contains a particular flag value using the `HasFlag` method:
+
+```csharp
+public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+{
+    var player = (Player)value;
+
+    if (player.HasFlag(Player.X))
+        return "X";
+
+    if (player.HasFlag(Player.O))
+        return "O";
+
+    return string.Empty;
+}
+```
+
+At this point, nothing has changed in the app that we will notice. But, now we start to implement the logic to return the winning positions. We first need to update the `CheckLine` method in the view model to return a tuple containing the original returned value and an array of the winning positions.
+
+Tuples are lightweight types that we can use to pass multiple, related values around as a single value. In this particular case, we are creating a value that will hold the value of the winning player and the winning positions:
+
+> You can [read more about tuples](https://docs.microsoft.com/en-us/dotnet/csharp/tuples) in the docs.
+
+```csharp
+(Player Winner, int[] Positions) CheckLine(int a, int b, int c)
+{
+    if (Board[a] == Board[b] && Board[a] == Board[c])
+        return (Board[a], new[] { a, b, c });
+
+    return (Player.Nobody, new int[0]);
+}
+```
+
+Now that we are returning a new type of value, we have to also update the `DetectGameOver` to also return a tuple, but in this case it is a nullable tuple. And, we will also hav to change the various checks to use the `Winner` field of the tuple value instead of the value directly:
+
+```csharp
+private (Player Winner, int[] Positions)? DetectGameOver()
+{
+    // check vertical for winner
+    for (var i = 0; i < 3; i++)
+    {
+        var vertWin = CheckLine(i, i + 3, i + 6);
+        if (vertWin.Winner != Player.Nobody)
+            return vertWin;
+    }
+
+    // check horizontal for winner
+    for (var i = 0; i < 9; i += 3)
+    {
+        var horizWin = CheckLine(i, i + 1, i + 2);
+        if (horizWin.Winner != Player.Nobody)
+            return horizWin;
+    }
+
+    // check top-left to bottom-right for winner
+    var diag1Win = CheckLine(0, 4, 8);
+    if (diag1Win.Winner != Player.Nobody)
+        return diag1Win;
+
+    // check top-right to bottom-left for winner
+    var diag2Win = CheckLine(2, 4, 6);
+    if (diag2Win.Winner != Player.Nobody)
+        return diag2Win;
+
+    // check tie
+    if (Board.All(b => b != Player.Nobody))
+        return (Player.Nobody, new int[0]);
+
+    return null;
+}
+```
+
+The last place to make changes is in the `OnMakeMove` method of the view model. We need to update line that sets the `Winner` property and then we have to update the `Board` array. To update the board, we can just loop through the returned positions and add the new `IsWinner` flag to that array element:
+
+```csharp
+var possible = DetectGameOver();
+if (possible != null)
+{
+    // there was a winner or a tie
+    Winner = possible.Value.Winner;
+    State = GameState.GameOver;
+    CurrentPlayer = Player.Nobody;
+
+    // add the result to the board
+    foreach (var pos in possible.Value.Positions)
+        Board[pos] |= Player.IsWinner;
+    OnPropertyChanged(nameof(Board));
+}
+else
+{
+    // we are still going
+    State = GameState.InProgress;
+    CurrentPlayer = CurrentPlayer == Player.X
+        ? Player.O
+        : Player.X;
+}
+```
+
+Again, nothing has changed visually in the game, but we are going to get to that now.
+
+### Improving the winning visual experience
+
+The last thing that we need to do to show a win is to update the buttons in the board. To do this, we are just going to change the color of the button's `TextColor` property using data binding and a converter - just like what we did with the `Text` property.
+
+The first thing we need is a converter that can convert from a `Player` value to a color. We first created a new color resource, just like whe did with the `AlmostWhite` and `AlmostBlack` resources in the `App.xaml` file:
+
+```xaml
+<Color x:Key="DefaultRed">#B71C1C</Color>
+```
+
+Next, we need to create the new converter class that will use that color when a button is in the winning position:
+
+```csharp
+public class ColorConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var player = (Player)value;
+
+        if (player.HasFlag(Player.IsWinner))
+            return App.Current.Resources["DefaultRed"];
+
+        return App.Current.Resources["AlmostBlack"];
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotSupportedException();
+    }
+}
+```
+
+In this converter, we are accessing XAML resources from the code using the `Resources` property of the current `App` instance. This is one reason to use resources: we can share values in both the XAML and in the code.
+
+We then need to add the converter to the app resources (just like we did with the `PlayerConverter`) so it can be using in data binding:
+
+```xaml
+<local:ColorConverter x:Key="ColorConverter" />
+```
+
+Finally, we can add the `TextColor` property to all the buttons in the `BoardView.xaml` file. Just like when we bound the `Text` property, we need to use the correct `Board[]` index and the `ColorConverter` converter:
+
+```xaml
+<Button TextColor="{Binding Board[0], Converter={StaticResource ColorConverter}}" />
+
+Because the bindings aren't going to be functioning in the previewer as it will never have a pinning board, we can make use of design-time data to set the color. Again, just like we did with the design-time `Text` property value:
+
+```xaml
+<Button d:TextColor="{StaticResource DefaultRed}" />
+```
+
+If we run the game now, we can see that the color of the buttons change when there is a winner:
+
+<p align="center">
+<img width="220" src="images/11-winning-colors.gif" />
+<img width="220" src="images/11-tie-colors.gif" />
+</p>
