@@ -2,7 +2,7 @@ We have a quick look at creating a mobile app and hooking it up to CI/CD in just
 
 ## Preparing the repository
 
-This section shows you how to create a new repository in the cloud so that CI can do its job, for source history, and, for backups.
+Before we start any project, we need to create a new repository in the cloud so that CI can do its job, for source history, and, for backups.
 
  1. Make sure you have an account on https://github.com/
  1. Create a new GitHub repository
@@ -12,9 +12,30 @@ This section shows you how to create a new repository in the cloud so that CI ca
 
 ## Preparing App Center
 
+Once we have the repository, we 
 This section shows you how to set up the simplest of CI that will build the app every time you commit code to the repository.
 
  1. Make sure you have an account on https://appcenter.ms/
  1. Create a new organization, or use the account organization _(optional)_
  1. Create 3 new apps, for Android (Xamarin), iOS (Xamarin) and Windows (UWP)
  1. For each app, connect to the GitHub repository so it starts to build
+
+> You can [read more about app distribution](https://docs.microsoft.com/en-us/appcenter/distribution) in the docs.
+
+### Android
+
+<p align="center">
+<img src="images/01-setup-builds-android.gif" />
+</p>
+
+### iOS
+
+<p align="center">
+<img src="images/01-setup-builds-ios.gif" />
+</p>
+
+### UWP
+
+<p align="center">
+<img src="images/01-setup-builds-uwp.gif" />
+</p>
