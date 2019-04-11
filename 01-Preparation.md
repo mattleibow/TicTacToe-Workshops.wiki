@@ -7,13 +7,12 @@ Before we start any project, we need to create a new repository in the cloud so 
  1. Make sure you have an account on https://github.com/
  1. Create a new GitHub repository
  1. Clone the empty repository to disk
- 1. Create a new **Mobile App (Xamarin.Forms)** solution
+ 1. Create a new **Mobile App (Xamarin.Forms)** solution (or [use the blank app](https://github.com/mattleibow/TicTacToe-Workshops/tree/blank-app))
  1. Commit the solution to the repository and push
 
 ## Preparing App Center
 
-Once we have the repository, we 
-This section shows you how to set up the simplest of CI that will build the app every time you commit code to the repository.
+Once we have the repository, we can set up the CI that will build the app every time you commit code to the repository. We will also get App Center to create a testing build that we can use to share with our users and testers.
 
  1. Make sure you have an account on https://appcenter.ms/
  1. Create a new organization, or use the account organization _(optional)_

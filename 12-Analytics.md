@@ -4,8 +4,8 @@ In this section, we are going to look at adding analytics and crash reporting to
 
 The first thing we need to do is to add a couple of NuGet packages to all the projects in our game. We need to install the following packages into the .NET Standard library and the iOS, Android and Windows apps:
 
- * Microsoft.AppCenter.Analytics
- * Microsoft.AppCenter.Crashes
+ * [Microsoft.AppCenter.Analytics](https://www.nuget.org/packages/Microsoft.AppCenter.Analytics)
+ * [Microsoft.AppCenter.Crashes](https://www.nuget.org/packages/Microsoft.AppCenter.Crashes)
 
 Once the packages are installed, we can add the startup logic for the SDK to start monitoring our game.
 
@@ -19,7 +19,7 @@ AppCenter.Start(
     typeof(Analytics), typeof(Crashes));
 ```
 
-The app secrets are located on the "Settings" page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select "Copy app secret".
+The app secrets are located on the `Settings` page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select `Copy app secret`.
 
 > Each app has a unique secret, so be sure to copy them from each app.
 
