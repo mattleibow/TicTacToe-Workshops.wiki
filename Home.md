@@ -12,8 +12,6 @@ This is going to be a short, 2-day workshop that helps you get started creating 
     Learn how to change the appearance and behavior of controls from XAML using different types of styles and resources.
  1. **Custom Fonts**  
     Discover how to use custom fonts and how to handle when each platform needs something different.
- 1. **Navigation**  
-    Look at how to move between pages, and the various ways and behaviors to do it.
  1. **Advanced Views**  
     See how to make complex screens through the use of custom controls and layouts, and, work with design-time data.
  1. **Navigation**  
