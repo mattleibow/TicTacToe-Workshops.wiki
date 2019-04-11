@@ -184,10 +184,10 @@ public async Task<bool> AddCompletedGameAsync(CompletedGame game)
 }
 ```
 
-To make use of this new API, we go back to the `GameViewModel`. We first create a new instance of the database in the constructor of the view model:
+To make use of this new API, we go to the `App.xaml.cs` file and add a new static property. This property will hold the current database object so that view model can use it:
 
 ```csharp
-database = new CloudDatabase();
+public static CloudDatabase Database { get; } = new CloudDatabase();
 ```
 
 > The constructor will trigger the initialization logic, and hopefully by the time the game is over, it is done and there are no delays when communicating with the server.
@@ -196,7 +196,7 @@ In the `OnMakeMove` method, when a game is over and after triggering all the pro
 
 ```csharp
 var game = CompletedGame.Create(Board, Winner);
-await database.AddCompletedGameAsync(game);
+await App.Database.AddCompletedGameAsync(game);
 ```
 
 If we go back to the Azure portal, and navigate to our Azure Cosmos DB database, we will be able to see the games being added.
@@ -248,7 +248,7 @@ public int BoardPlayCount
 Then, just after we push our data to the cloud, we can use our new method to request the data and store it in our view model:
 
 ```csharp
-BoardPlayCount = await database.GetGamePlayCountAsync(game.Board);
+BoardPlayCount = await App.Database.GetGamePlayCountAsync(game.Board);
 ```
 
 So, after all this, our `OnMakeMove` method in the view model should be something like this:
@@ -267,9 +267,9 @@ private async void OnMakeMove(string indexString)
 
         var game = CompletedGame.Create(Board, Winner);
 
-        await database.AddCompletedGameAsync(game);
+        await App.Database.AddCompletedGameAsync(game);
 
-        BoardPlayCount = await database.GetGamePlayCountAsync(game.Board);
+        BoardPlayCount = await App.Database.GetGamePlayCountAsync(game.Board);
     }
     else
     {
