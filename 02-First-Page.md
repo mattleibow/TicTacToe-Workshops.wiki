@@ -1,5 +1,7 @@
 This next section is getting to know some of the basics of Xamarin.Forms and creating an actual app that will run on a device that does something other than just sit there. It shows how to add controls, hook up events and do basic navigation.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Creating the first page
 
 For the very first page, we don't actually need to create it as there is already the default template page. But, we still need to customize it for the launch page.
@@ -8,13 +10,13 @@ Just like with WPF and UWP, Xamarin.Forms uses XAML to construct pages. This is 
 
 For the first page, we want to create a simple page with a title and two buttons. One to start a game and the other to see stats and scores.
 
-> You can [read more about creating UIs in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface). There is also [information about XAML](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/). All the [documentation for Xamarin.Forms is can be found here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/).
+> You can [read more about creating UIs in the docs][ui-docs]. There is also [information about XAML][xaml-docs]. All the [documentation for Xamarin.Forms is can be found here][forms-docs].
 
 ### The empty page
 
 XAML files are typically named `PageName.xaml` and the code behind for that file is named `PageName.xaml.cs`. So, in the case of our app, we want to open the `MainPage.xaml` file.
 
-To start off, delete all the elements in the file except the root element of `<ContentPage>`. It should look likde this:
+To start off, delete all the elements in the file except the root element of `<ContentPage>`. It should look like this:
 
 ```xaml
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
@@ -27,14 +29,14 @@ To start off, delete all the elements in the file except the root element of `<C
 There are 3 main parts to this:
 
  1. The `<ContentPage>` element indicates we want a new page that can host some kind of content
- 2. The 3 `xmlns` attribute lets the XAML engine, which is an XML engine, understand the actual code
+ 2. The 3 `xmlns` attribute lets the XAML engine, which is an XML engine, understand the actual content of the file
  3. The `x:Class` attribute lets the XAML know what C# type this XAML represents
 
 ### The first few controls
 
 Before we add any controls, we need to decide on some layout logic. There are a few, `Grid`, `StackLayout`, `FlexLayout` or `RelativeLayout`.
 
-> You can [read more about layouts in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts).
+> You can [read more about layouts in the docs][layout-docs].
 
 For our game, the launch page is very simple as we are basically going to have just three controls. These controls are going to be in a vertical stack, with a bit of padding between each control. As a result, the best option for this page will be to use a `StackLayout` that is centered on the page.
 
@@ -96,4 +98,12 @@ The value is a simple string and can be placed inline with the attribute. Howeve
 
 These two chunks of XAML produce the exact same result. The reason we need this second way to set properties is because we will use them for templates, dictionaries, and other non-string values.
 
-> You can [read more about this form of writing properties in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/essential-xaml-syntax).
+> You can [read more about this form of writing properties in the docs][props-docs].
+
+[ui-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface
+[xaml-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/
+[forms-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/
+[layout-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/controls/layouts
+[props-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/essential-xaml-syntax
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/02-first-page
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/01-preparation...steps/02-first-page

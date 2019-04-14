@@ -1,5 +1,7 @@
 This section is going to show how we can talk to the code behind from XAML as well as the other way around. Before we look at more advanced things like data bindings, we need to understand how an action in the XAML reaches the code, and how a change in the code updates the page.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Responding to events from XAML
 
 One of the most common things that we would want to do is to respond when the player does something on the page. For example, when the player taps a button.
@@ -32,7 +34,7 @@ This is just a normal event handler for any C# code. At runtime, the XAML engine
 
 Now that we have our event wired up, we can start writing the code that will show a popup when the button is tapped.
 
-> You can [read more about popups in the docs](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/pop-ups).
+> You can [read more about popups in the docs][popup-docs].
 
 To show a popup with a single button, we can use the `DisplayAlert` method on the page:
 
@@ -87,3 +89,7 @@ If we run the game now, we can see that the "scores" button is disabled, and whe
 <img width="220" src="images/03-disabled-button.png" />
 <img width="220" src="images/03-popup.png" />
 </p>
+
+[popup-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/pop-ups
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/03-talking-with-code
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/02-first-page...steps/03-talking-with-code

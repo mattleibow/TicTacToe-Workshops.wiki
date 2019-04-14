@@ -1,8 +1,10 @@
 In this section we are going to add a custom font to the game to make things look even better. In the last section we changed colors and shapes, now we are going to do the final step and add a new font.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Adding fonts to the project
 
-Before we can write with a custom font, we need to find one. I found a nice chalk-looking font on [fontsquirrel.com called Eraser](https://www.fontsquirrel.com/fonts/Eraser).
+Before we can write with a custom font, we need to find one. I found a nice chalk-looking font on [fontsquirrel.com called Eraser][font].
 
 We have to add the font to each platform project (Android, iOS, Windows) because the .NET Standard project doesn't actually load the font at runtime, the apps do.
 
@@ -35,7 +37,7 @@ When setting the font family for a control, we will use a different value depend
 
 The Xamarin.Forms XAML can also handle this type of scenario. Typical XAML platforms, such as WPF and UWP, only run on a single platform, so they don't need this feature. Because we are going cross-platform, we can make use of different ways to achieve different values in XAML.
 
-> You can [read more about custom fonts](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/text/fonts#use-a-custom-font) in the docs.
+> You can [read more about custom fonts][custom-fonts] in the docs.
 
 Regardless of the way in which we consume the font, we do have to keep in mind that different fonts have different sized characters - even if the font size is the same.
 
@@ -93,6 +95,11 @@ To do this, we create a new resource entry for the font family value, and then r
     <On Platform="UWP" Value="Assets\Fonts\EraserRegular.ttf#Eraser" />
 </OnPlatform>
 
+<Style TargetType="Button">
+    <Setter Property="FontFamily"
+            Value="{StaticResource FancyFontFamily}" />
+</Style>
+
 <Style x:Key="FancyFontLabelStyle" TargetType="Label">
     <Setter Property="FontFamily"
             Value="{StaticResource FancyFontFamily}" />
@@ -104,3 +111,8 @@ To do this, we create a new resource entry for the font family value, and then r
 <img width="220" src="images/05-fonts-ios.png" />
 <img width="220" src="images/05-fonts-windows.png" />
 </p>
+
+[font]: https://www.fontsquirrel.com/fonts/Eraser
+[custom-fonts]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/text/fonts#use-a-custom-font
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/05-custom-fonts
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/04-styles...steps/05-custom-fonts

@@ -1,5 +1,7 @@
 In this section we are going to have a look at some more advanced view features. These are not any more difficult to use that what we have learnt so far, but they are more powerful and help create better apps and games.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Custom or complex or composite views
 
 As pages get more complex, we may want to refactor some controls out. Refactoring is very useful as it helps break up larger chunks of work. Just like the fact that we _could_ have a single method that does all the work of an app, we _could_ have a single page that contains all the controls on the screen. Just as it is better to move chunks of code out of a method, it is better to move chunks of UI out of the page.
@@ -18,8 +20,9 @@ This will create a XAML file, just like when we created a new page. In fact, the
 We can go ahead and delete the default template contents so we are left with an empty view:
 
 ```xaml
-<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TicTacToe"
              x:Class="TicTacToe.BoardView">
 
 </ContentView>
@@ -77,7 +80,7 @@ Setting these properties in XAML is similar to normal properties, except that we
 <Button Grid.Row="2" />
 ```
 
-> You can [read more about attached properties](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/attached-properties) in the docs.
+> You can [read more about attached properties][attached-properties] in the docs.
 
 This adds a button to the third row of the grid that contains it. So, for our game, we added nine buttons:
 
@@ -193,3 +196,7 @@ The Xamarin.Forms Previewer now has a useful preview of what the control will lo
 <p align="center">
 <img width="220" src="images/06-final-grid.png" />
 </p>
+
+[attached-properties]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/attached-properties
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/06-advanced-views
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/steps/05-custom-fonts...06-advanced-views

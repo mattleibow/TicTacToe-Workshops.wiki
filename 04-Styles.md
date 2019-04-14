@@ -1,5 +1,7 @@
 In this section we are going to look at costomizing the appearance of the buttons and text. We will change colors and shapes in this section, and in the next will look at using different fonts. When creating apps, especially games, we should always try and have a visually pleasing experience. XAML makes this easy to do without having to write complex code.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Styling the page
 
 If we were to run the game now, we can see that they are very different. iOS does not have a background color for buttons. Android has a gray default text color.
@@ -52,7 +54,7 @@ For example, the buttons are visually the same with regards to `TextColor`, `Bac
 
 There is a better way, and this way is using styles. We can create styles anywhere: at the application level, at the page level, at the layout level or for a specific control.
 
-> You can [read more about styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/introduction) in the docs.
+> You can [read more about styles][styles-docs] in the docs.
 
 Because we are going to have multiple pages, and these button styles are implicit styles, we are going to add them to the `App.xaml` file.
 
@@ -142,7 +144,7 @@ One last optimization that we can do is to extract the colors from the styles an
 </Style>
 ```
 
-> You can [read more about implicit styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/implicit) in the docs.
+> You can [read more about implicit styles][implicit-styles] in the docs.
 
 ### Explicit styles
 
@@ -162,7 +164,7 @@ To actually use the style, we have to set the `Style` property of a control:
 <Label Style="{StaticResource FancyFontLabelStyle}" />
 ```
 
-> You can [read more about implicit styles](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/explicit) in the docs.
+> You can [read more about explicit styles][explicit-styles] in the docs.
 
 #### Markup extensions
 
@@ -176,4 +178,12 @@ Markup extensions let the XAML engine know that it needs to look up the value at
 
 There is another type of resource markup extension, and that is the `DynamicResource`. This is very similar to the `StaticResource`, in that it loads a value from the resources. However, unlike the `StaticResource` which only ever loads once, the `DynamicResource` will watch the resources for changes and automatically update the control if it does.
 
-> You can read more about markup extensions [here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/xaml-markup-extensions) and [here](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/markup-extensions/consuming).
+> You can read more about markup extensions [here][markup-extensions] and [here][me-2].
+
+[styles-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/introduction
+[implicit-styles]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/implicit
+[explicit-styles]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/styles/xaml/explicit
+[markup-extensions]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/xaml-basics/xaml-markup-extensions
+[me-2]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/markup-extensions/consuming
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/04-styles
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/03-talking-with-code...steps/04-styles
