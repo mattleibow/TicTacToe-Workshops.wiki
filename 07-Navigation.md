@@ -1,5 +1,7 @@
 In this section we are going to have a look at different types of navigation. There are many ways to move between pages in Xamarin.Forms, and each has their own advantages.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Adding a second page
 
 Now that we have our basic launcher page done, we want to add the actual game page and be able to get to it. This is very simple to do:
@@ -29,7 +31,7 @@ Our page is going to have three main areas:
 
 But, before we actually go ahead and create the page, let's have a look at how we can get to this page from the launcher page.
 
-> There is lots [more information on navigation](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation) in the docs.
+> There is lots [more information on navigation][nav-docs] in the docs.
 
 ## Basic navigation
 
@@ -162,9 +164,9 @@ To hide the navigation bar, we can make use of an attached property on the pages
 
 When we run the game, we can see that the navigation bar is gone and we have a full screen to ourselves:
 
-> You can [read more about navigation pages](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/hierarchical) in the docs.
+> You can [read more about navigation pages][nav-page] in the docs.
 
-## System navigation paradigms
+## Other navigation paradigms
 
 Although we now have what we want for our game, we also need to know about other navigation paradigms.
 
@@ -186,7 +188,7 @@ MainPage = new MasterDetailPage
 <img width="220" src="images/07-master-detail.gif" />
 </p>
 
-> You can [read more about master-detail pages](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/master-detail-page) in the docs.
+> You can [read more about master-detail pages][nav-md-page] in the docs.
 
 ### Tabbed pages
 
@@ -208,3 +210,9 @@ MainPage = new TabbedPage
 </p>
 
 > You can [read more about tabbed pages](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/tabbed-page) in the docs.
+
+[nav-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation
+[nav-page]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/hierarchical
+[nav-md-page]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/master-detail-page
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/07-navigation
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/06-advanced-views...steps/07-navigation
