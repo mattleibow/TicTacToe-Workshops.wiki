@@ -21,19 +21,19 @@ AppCenter.Start(
     typeof(Analytics), typeof(Crashes));
 ```
 
-> In order for anything to reach the servers, we must make sure the app can connect to the internet. This means that Android has the `android.permission.INTERNET` and `android.permission.ACCESS_NETWORK_STATE` permissions in the manifest. The `Internet (Client)` capability also needs to be enabled for UWP. You can [read more about connectivity][connectivity] in the docs.
-
-The app secrets are located on the `Settings` page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select `Copy app secret`.
-
-> Each app has a unique secret, so be sure to copy them from each app.
-
-One thing we can do to help with debugging what is sent and when, is to add more logging to App Center by setting the `LogLevel` property. This just takes one line of code to do, but we should make sure we only do it for debug builds. And, this should be done before calling the `Start` method:
+We can also do something to help when debugging what is sent and when: we can increase the logging of App Center by setting the `LogLevel` property. This just takes one line of code to do, but we should make sure we only do it for debug builds. And, this should be done before calling the `Start` method:
 
 ```csharp
 #if DEBUG
 AppCenter.LogLevel = LogLevel.Verbose;
 #endif
 ```
+
+> In order for anything to reach the servers, we must make sure the app can connect to the internet. This means that Android has the `android.permission.INTERNET` and `android.permission.ACCESS_NETWORK_STATE` permissions in the manifest. The `Internet (Client)` capability also needs to be enabled for UWP. You can [read more about connectivity][connectivity] in the docs.
+
+The app secrets are located on the `Settings` page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select `Copy app secret`.
+
+> Each app has a unique secret, so be sure to copy them from each app.
 
 <p align="center">
 <img src="images/12-copy-app-secrets.gif" />
@@ -133,4 +133,4 @@ We can now run the game a few times and play a few games. If we leave the game p
 [appcenter-sdk]: https://docs.microsoft.com/en-us/appcenter/sdk
 [crashes]: https://docs.microsoft.com/en-us/appcenter/sdk/crashes/xamarin
 [code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/12-analytics
-[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/11-completing-the-game...12-analytics
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/11-completing-the-game...steps/12-analytics

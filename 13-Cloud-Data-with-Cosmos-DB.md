@@ -1,5 +1,7 @@
 In this section we will look at saving data from a mobile app in the cloud using Azure Cosmos DB. We will first look at creating the instance in the portal, and then use the SDK to add data to the instance.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Creating an Azure Cosmos DB instance
 
 Azure Cosmos DB is a globally distributed, multi-model database service that supports document, key-value, wide-column, and graph databases. It enables us to build highly responsive and highly available applications worldwide by transparently replicating our data wherever our users are. This means that our users will interact with a replica of the data that is closest to them, providing low latency access and high availability.
