@@ -34,3 +34,5 @@ This is going to be a short, 2-day workshop that helps you get started creating 
     Use Xamarin.Essentials to detect when the internet is not available and then decide when to use a local database or the cloud database, and then make sure the local data gets pushed to the cloud when the internet connection returns.
  1. **Dependency Injection**  
     Make use of dependency injection services to access instances of objects.
+ 1. **Location Services**  
+    Use the GPS and mapping services to enhance the data from the user.

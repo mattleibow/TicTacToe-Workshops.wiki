@@ -75,6 +75,8 @@ The first thing we need to do is install the Azure Cosmos DB SDK NuGet package:
 
  * [Microsoft.Azure.DocumentDB.Core](https://www.nuget.org/packages/Microsoft.Azure.DocumentDB.Core)
 
+> In order communicate with the servers, we must make sure the app can connect to the internet. This means that Android has the `android.permission.ACCESS_NETWORK_STATE` permission in the manifest and the `Internet (Client)` capability is enabled for UWP. You can [read more about connectivity](https://docs.microsoft.com/en-us/xamarin/essentials/connectivity) in the docs.
+
 ### Creating the data type
 
 Once the NuGet is installed, we can start by creating a new class that we will use to represent the data in the cloud:
@@ -334,9 +336,9 @@ The first thing we need to do is create the popover in the XAML. This popover wi
 </Grid>
 ```
 
-If we are to step through this XAML, we can see that we have a named, `endgamePopup`, grid that will host everything to do with the popover. It is named because we need to be able to animate it in at the end of a game. It is initially invisible as we only show it at the end of a game.
+If we are to step through this XAML, we can see that we have a grid named `endgamePopup` which will host everything to do with the popover. It is named because we need to be able to animate it in at the end of a game. It is initially invisible as we only show it at the end of a game.
 
-The first element of the grid is another grid named `endgamePopupBackground`. This child grid is is set to have no opacity, and white. It will form a background for the popover that fades in. We use a second grid so that we can fade the background, and never the actual content.
+The first element of the grid is another grid named `endgamePopupBackground`. This child grid is is set to have no opacity, and white. It will form a background for the popover that fades in. We use a separate grid so that we can fade the background, but never the actual content.
 
 The next child is named `endgamePopupContents` and forms the contents of the popover. It holds a few labels and buttons. The labels contain styled text, one of which is data bund to the `Winner` property of the view model. This particular label will be used to show the winner on the screen.
 
