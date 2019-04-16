@@ -1,5 +1,7 @@
 In this section we will look at doing more complex data binding. We will look at passing parameters to commands, binding to elements in collections and binding to nested objects. We will also look at using converters to format the data from the view model into a format that will look best in the page.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Command parameters
 
 Our tic-tac-toe game is coming along nicely, but we are still missing the main part. The board. Even though it is on the screen and we can tap the squares, we still are not placing any marks.
@@ -43,7 +45,7 @@ If we run the game now with a breakpoint in this method, we will see that we get
 
 In our previous data bindings, we bound directly to a property on the view model. This is typically what we would do, but in some cases the object is a complex object or has complex properties.
 
-In our game, this is the `Board` property. We want to bind each button to a particular element in the array. This is actually quite simple to do, we just specify the index in the binding:
+If we go to the `BoardView.xaml` file, we can start to add more bindings. In our game, we will access the `Board` property, but we want to bind each button to a particular element in the array. This is actually quite simple to do, we just specify the index in the binding:
 
 ```xaml
 <Button Text="{Binding Board[0]}" />
@@ -57,9 +59,12 @@ The XAML engine will now bind to the first element in the `Board` property of th
 
 > If the `Length` property was a bindable object, then any changes to that property would update the button's text.
 
-In our game, we want to add a binding from the `Text` property of the buttons to each element in the array.
+In our game, we want to add a binding from the `Text` property of the buttons to each element in the array. We should now go through each button and add the binding, making sure to use the correct index for each button.
 
-> If we are using the previewer, we won't see any changes to the preview because the previewer does not know what type of view model we are using. In the page, we specified our `GameViewModel`. If we do that in the view, we will override the object from the page and end up with multiple view models. We can actually use design-time data to specify the view model:
+> If we are using the previewer, we won't see any changes to the preview because the previewer does not know what type of view model we are using.
+>
+> In the page, we specified our `GameViewModel`. If we do that in the view, we will override the object from the page and end up with multiple view models. So, in this case, we can actually use design-time data to specify the view model:
+>
 > ```xaml
 > <d:ContentView.BindingContext>
 >     <local:GameViewModel />
@@ -68,17 +73,15 @@ In our game, we want to add a binding from the `Text` property of the buttons to
 
 ## Value converters
 
-When we run the game, we can see that there is now text (a "0") on each of the buttons. This is not exactly what we want, but we are close.
-
-> The value we see is the number zero "0" and not the letter "O" because the array elements are enum values, which are technically integer constants.
+When we run the game, we can see that there is now text on each of the buttons. This is not exactly what we want, but we are close.
 
 <p align="center">
 <img width="220" src="images/10-bound-buttons.png" />
 </p>
 
-To remove the zeros, and to use the correct symbol, we can use a value converter. Value converters are little pieces of logic that runs when the XAML engine wants to update the value of a control on the screen, or when it is going to send a value to the view model.
+To remove the values, and to use the correct symbol, we can use a value converter. Value converters are little pieces of logic that runs when the XAML engine wants to update the value of a control on the screen, or when it is going to send a value to the view model.
 
-In our case, we want to convert the enum value from the "Nobody", "X" and "O" values (which are "0", "1", and "2" respectively) to a nice string: "", "X" and "O". We essentially want to use an empty string when there is no player, and then the correct player's mark when there is.
+In our case, we want to convert the enum value from the "Nobody", "X" and "O" values to the correct string: "", "X" and "O". We essentially want to use an empty string when there is no player, and then the correct player's mark when there is.
 
 Value converters are simple classes that implement the `IValueConverter` interface. We, we can add a new class to our project and add the interface:
 
@@ -107,9 +110,10 @@ public class PlayerConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         var player = (Player)value;
-        if (player == Player.X || player == Player.O)
-            return player.ToString();
-
+        if (player == Player.X)
+            return "X";
+        if (player == Player.O)
+            return "O";
         return string.Empty;
     }
 
@@ -122,13 +126,13 @@ public class PlayerConverter : IValueConverter
 
 ### Using value converters in XAML
 
-To use our in this new value converter, we first need to add it to the XAML resources. This is so that we can re-use the same converter for all the buttons. We can either add it to the board view's resources, the page's resources or the app's resources. Since we might be using this in multiple pages, we will add it to the app's resources:
+To use our new value converter, we first need to add it to the XAML resources. This is so that we can re-use the same converter for all the buttons. We can either add it to the board view's resources, the page's resources or the app's resources. Since we might be using this in multiple pages, we will add it to the app's resources in `App.xaml`:
 
 ```xaml
 <local:PlayerConverter x:Key="PlayerConverter" />
 ```
 
-> The type name and they key do not have to be the same, but we are just using the same value in this case.
+> The type name and the key do not have to be the same, but we are just using the same value in this case.
 
 To actually use this in a binding, we can set the `Converter` property of the `Binding` markup extension. If we go back to the first button in our game board, we can see what the new binding will look like:
 
@@ -184,3 +188,6 @@ When we run our game, we can see that we can almost play tic-tac-toe - even if i
 <p align="center">
 <img width="220" src="images/10-update-board.gif" />
 </p>
+
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/10-advanced-data-binding
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/09-data-binding...steps/10-advanced-data-binding

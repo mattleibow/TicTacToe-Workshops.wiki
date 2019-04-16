@@ -1,5 +1,7 @@
 In this section we are going to have a look at adding a little bit of animation to the game to make things more fluid. In the physical world, nothing moves instantly and always has some form of a transition. In the same way, we can add animations to our apps to help with the way it "feels".
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Creating the game controls
 
 At this point, we have a launcher page that will take us to an almost-blank game page. Somewhere, there is a tic-tac-toe board that is just waiting to come alive.
@@ -16,17 +18,17 @@ In that grid, we can add the game board just like any other control. One thing t
 <ContentPage xmlns:local="clr-namespace:TicTacToe">
 ```
 
-Now, we can use this namespace to add our board to the grid, making sure we give it a name so we can access it from the animation code later:
+Now, we can use this namespace to add our board to the grid (with a little padding), making sure we give it a name so we can access it from the animation code later:
 
 ```xaml
-<Grid>
+<Grid Padding="20">
     <local:BoardView x:Name="boardView"
                      HorizontalOptions="Center"
                      VerticalOptions="Center" />
 </Grid>
 ```
 
-Because we are going to animate this board in using a zoom animation, we want to set the width and height fo be zero. However, this will hide it from the previewer and we do still want to see it. We can work around this by setting the properties as we want, and then add design-time properties to give undo it:
+Because we are going to animate this board in using a zoom animation, we want to set the width and height fo be zero. However, this will hide it from the previewer and we do still want to see it. We can work around this by setting the properties as we want, and then add design-time properties to undo it:
 
 ```xaml
 <local:BoardView x:Name="boardView"
@@ -34,6 +36,14 @@ Because we are going to animate this board in using a zoom animation, we want to
                  HeightRequest="0" d:HeightRequest="200"
                  HorizontalOptions="Center"
                  VerticalOptions="Center" />
+```
+
+In order for the design-time properties to work, we must make sure we have added the correct namespaces to the page:
+
+```xaml
+<ContentPage xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             mc:Ignorable="d">
 ```
 
 > We should be able to see the board in the previewer, but if we run the game, we won't see anything because it with have a width and height of zero.
@@ -62,7 +72,7 @@ Just like the button, we can add other controls to the grid. We also want to sho
              TranslationY="100" d:TranslationY="0">
     <Label Text="Current Player"
            HorizontalOptions="Center" />
-    <Label d:Text="X" Text="X"
+    <Label Text="X"
            Style="{StaticResource FancyFontLabelStyle}"
            FontSize="20"
            HorizontalOptions="Center" />
@@ -73,19 +83,24 @@ Just like the button, we can add other controls to the grid. We also want to sho
 
 ## Animating the game controls in
 
-Because we want to animate the controls when the page appears on the screen, we can just override the `OnAppearing` method of the page as work there.
+Because we want to animate the controls when the page appears on the screen, we can just override the `OnAppearing` method of the page (`GamePage.xaml.cs`) as work there.
 
-Starting with the back button, we can just add a single line of code:
+Starting with the back button, we can just add a single line of animation code:
 
 ```csharp
-backButton.TranslateTo(0, 0, 500, Easing.BounceOut);
+protected override void OnAppearing()
+{
+    base.OnAppearing();
+
+    backButton.TranslateTo(0, 0, 500, Easing.BounceOut);
+}
 ```
 
 This is a very simple way to do animations, and it starts from the current translation in the XAML (0, -100) and animates it (for 500ms) using an easing (a nice bounce) to the desired translation (0, 0).
 
-> You can [read more about easings](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/animation/easing) in the docs.
+> You can [read more about easings][easings] in the docs.
 
-> We translate to a Y value of 0 because we have applied a negative translation of -100 in the XAML. Effectively, we undo the translation in the XAML.
+> We translate to a Y value of 0 because we have applied a negative translation of -100 in the XAML. Effectively, we undo the translation we applied in the XAML.
 
 We can do the exact same thing for the status at the bottom of the screen:
 
@@ -102,7 +117,7 @@ To see the difference between not awaiting the animations and awaiting the anima
 <img width="220" src="images/08-hud-consecutive.gif" />
 </p>
 
-> You can [read more about animations](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/animation/simple) in the docs.
+> You can [read more about animations][animations] in the docs.
 
 ## Animating the game board in
 
@@ -115,6 +130,7 @@ And, the code to do this is just as easy to do. We use the `Animate` method that
 ```csharp
 var minSize = Math.Min(Width, Height) * 0.75;
 boardView.Animate("resize", resize, length: 500, easing: Easing.SpringOut);
+
 void resize(double f)
 {
     var deltaSize = minSize * f;
@@ -123,7 +139,9 @@ void resize(double f)
 }
 ```
 
-To do this animation, we first get the size of the board we want. In our app, we want the board to be 75% of the shortest length of the app (width in portrait and height in landscape). 
+> Because the `resize` method is so small and is very specific, we make this a nested or local method. This will keep the main API surface clean. You can read [more about local methods][local-functions] in the docs.
+
+To do this animation, we first get the size of the board we want. In our app, we want the board to be 75% of the shortest length of the app (width in portrait and height in landscape).
 
 Once we have the final size, we run an animation and pass it our callback. In this case, the value animates from 0..1, with 0 being no progress and 1 being complete.
 
@@ -171,7 +189,7 @@ We can fix this by using iOS platform specifics. Platform specifics are ways in 
 In order to use this property, we will need a new XML namespace in our game page:
 
 ```xaml
-<ContentPage xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core" />
+<ContentPage xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core">
 ```
 
 Once we have the namespace, we can use the `Page.UseSafeArea` attached property to let iOS know that it needs to move the controls:
@@ -185,6 +203,14 @@ Once we have the namespace, we can use the `Page.UseSafeArea` attached property 
 <img width="220" src="images/08-ios-after-safe.png" />
 </p>
 
-> You can [read more about safe areas](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/ios/page-safe-area-layout) and [platform specifics](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/platform-specifics) in the docs.
+> You can [read more about safe areas][safe-areas] and [platform specifics][platform-specifics] in the docs.
 
 <!-- TODO: add a bit that prevents the `OnPageSizeChanged` logic from running until after the zoom animation is complete -->
+
+[easings]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/animation/easing
+[animations]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/animation/simple
+[local-functions]: https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/local-functions
+[safe-areas]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/ios/page-safe-area-layout
+[platform-specifics]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/platform-specifics
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/08-animations
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/07-navigation...steps/08-animations

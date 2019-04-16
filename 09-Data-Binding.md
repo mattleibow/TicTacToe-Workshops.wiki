@@ -1,5 +1,7 @@
 In this section we are going to get started with data binding. The first thing we are going to look at is creating the view model. View models are the code that the view binds to.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Data binding and view models
 
 Data binding is the technique of linking properties of two objects so that changes in one property are automatically reflected in the other property.
@@ -13,7 +15,7 @@ In most cases, the view part does not do a lot of work, it just renders the view
 If we take a simple app that displays contacts:
 
  * **Model** - the device's contact manager
- * **View** - the page with a list for each person
+ * **View** - the page with a list that contains an item for each person
  * **View Model** - the class that reads the contacts and converts them into a format that the view can understand
 
 If we take our tic-tac-toe game:
@@ -22,17 +24,18 @@ If we take our tic-tac-toe game:
  * **View** - the "scores" page and the "game" page
  * **View Model** - the class that reads the scores and tracks the moves to determine a win or loss
 
-> You can [read more about data binding](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/data-binding) in the docs.
+> You can [read more about data binding][db-docs] in the docs.
 
 ## Adding a view model
 
 A view model is really just a normal class, but with a few extra features that the view or page can use to determine if something has changed.
 
-For our game, we are going to need a few moving parts, but mostly just a single class for our view model with a couple of enumerations. This game is has two states:
+For our game, we are going to need a few moving parts, but mostly just a single class for our view model with a couple of enumerations. This game is has three states:
 
 ```csharp
 public enum GameState
 {
+    NotStarted,
     InProgress,
     GameOver
 }
@@ -85,7 +88,7 @@ When we do this, nothing will change just yet. This is because we have just set 
 
 Data bindings make use of markup extensions to look up the value at runtime and to listen for changes to that property. Like with all markdown extensions, we surround the value with curly braces (`{`, `}`). We then use the `Binding` markup extensions to let the XAML engine know that we want to use the `BindingContext` to find the values. Finally, we set the `Path` property to be `CurrentPlayer`, which is the name of the property on the view model.
 
-We can make an optimization to write less XAML. Because the `Path` property is the default property, we can actually leave the property out and just leave the view model property name:
+We can make an optimization to write less XAML. Because the `Path` property is the default property, we can actually leave the property name out and just leave the view model property name:
 
 ```xaml
 <Label Text="{Binding CurrentPlayer}" />
@@ -100,6 +103,8 @@ So, our final label will look like this in our XAML (note that we no longer have
        HorizontalOptions="Center" />
 ```
 
+> The previewer will not show any values until we compile the code at least once.
+
 If we run the game now, we will see that it says that the current player is "NOBODY". This is because the default value of the property is the `Nobody` enum value. We can set the first player to `X` in the view model's constructor.
 
 ```csharp
@@ -110,6 +115,8 @@ public GameViewModel()
 ```
 
 If we run the game again, we can see that we now have the new value of "X".
+
+> We can also just build the project, and then the previewer will also get updated.
 
 <p align="center">
 <img width="220" src="images/09-default-binding.png" />
@@ -148,7 +155,7 @@ private void OnMakeMove()
 
 This bit of logic attaches the new `OnMakeMove` method to the `MakeMoveCommand` command, so that every time the command is fired from the board, the method will run.
 
-> You can [read more about commands](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/data-binding/commanding) in the docs.
+> You can [read more about commands][commanding-docs] in the docs.
 
 ## Updating the page from the view model
 
@@ -208,7 +215,7 @@ public Player CurrentPlayer
     set
     {
         currentPlayer = value;
-        OnPropertyChanged());
+        OnPropertyChanged();
     }
 }
 ```
@@ -273,3 +280,8 @@ public class GameViewModel : BindableObject
     }
 }
 ```
+
+[db-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/data-binding
+[commanding-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/data-binding/commanding
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/09-data-binding
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/08-animations...steps/09-data-binding

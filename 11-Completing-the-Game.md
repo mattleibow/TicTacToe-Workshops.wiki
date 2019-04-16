@@ -1,5 +1,7 @@
 In this section we will put the finishing touches in the game. This involves making some adjustments to enable the view model to detect when the game is over and show a winner. In addition, we will make a few tweaks to make the experience a little better.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Adding endgame detection
 
 The game of tic-tac-toe is really only fun when it is possible to win or loose. So far, we have been able to take turns playing, but that is about it.
@@ -21,7 +23,7 @@ private Player? DetectGameOver()
 }
 ```
 
-> You can [read more about nullable types](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/nullable-types) in the docs.
+> You can [read more about nullable types][nullable-docs] in the docs.
 
 We are going to implement this method in a way such that it will return as soon as it finds a winner. This way, we can do a check and if it fails, then we automatically fall through to the next check. This will reduce nesting and more complex checks as we get further.
 
@@ -37,9 +39,9 @@ Player CheckLine(int a, int b, int c)
 }
 ```
 
-> Because this method is so small and is very specific, we could make this a nested or local method. It will also keep the main API surface clean. You can read [more about local methods](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/local-functions) in the docs.
+> Because the `CheckLine` method is so small and is very specific, we make this a nested or local method. It will also keep the main API surface clean. You can read [more about local methods][local-functions] in the docs.
 
-The first real check we do is for the vertical lines, of which there are really three. So, we create a loop:
+The first real check we do is for the vertical lines, of which there are really three. So, we create a loop in the `OnMakeMove` method:
 
 ```csharp
 // check vertical for winner
@@ -128,18 +130,9 @@ You may have noticed that every time you want to go back to the launcher page, y
 
 Well, now we are going to do something about this. In a typical system, we want to make sure that the player does not lose any progress. But, we only really need to do this if the player has made some progress. We also don't need a popup if the player is finished the game.
 
-So, the first thing to do is to add a new state to the game. The "not started yet" state. This is as simple as adding a new enum value to `GameState` as the new default:
+The first thing we are going to do is to update the logic in the `OnMakeMove` method of the view model. What we want to do now is if the game is not over, then we should mark it is in progress. This means that until the player makes the first move, the game is not started.
 
-```enum
-public enum GameState
-{
-    NotStarted,
-    InProgress,
-    GameOver
-}
-```
-
-Next, we must make sure to update the logic in the `OnMakeMove` method of the view model. What we want to do now is if the game is not over, then we should mark it is in progress. This means that until the player makes the first move, the game is not started. As soon as a move is made, then we transition to an in progress game. And, when we detect an endgame, we move to the game over state:
+As soon as a move is made, then we transition to an in progress game. And, when we detect an endgame, we move to the game over state:
 
 ```csharp
 var possible = DetectGameOver();
@@ -157,7 +150,7 @@ else
 
 Now that we have this logic in place, we can go to the code behind of the game page `GamePage.xaml.cs` to add the checks before showing the confirmation popup.
 
-The first ting we need is the view model from the page. We know that we set the `BindingContext` of the page in the XAML:
+The first ting we need is the view model from the page. We know that we previously set the `BindingContext` of the page in the XAML:
 
 ```xaml
 <ContentPage.BindingContext>
@@ -228,7 +221,7 @@ At this point, nothing has changed in the app that we will notice. But, now we s
 
 Tuples are lightweight types that we can use to pass multiple, related values around as a single value. In this particular case, we are creating a value that will hold the value of the winning player and the winning positions:
 
-> You can [read more about tuples](https://docs.microsoft.com/en-us/dotnet/csharp/tuples) in the docs.
+> You can [read more about tuples][tuples] in the docs.
 
 ```csharp
 (Player Winner, int[] Positions) CheckLine(int a, int b, int c)
@@ -364,3 +357,9 @@ If we run the game now, we can see that the color of the buttons change when the
 <img width="220" src="images/11-winning-colors.gif" />
 <img width="220" src="images/11-tie-colors.gif" />
 </p>
+
+[nullable-docs]: https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/nullable-types
+[local-functions]: https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/local-functions
+[tuples]: https://docs.microsoft.com/en-us/dotnet/csharp/tuples
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/11-completing-the-game
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/10-advanced-data-binding...steps/11-completing-the-game

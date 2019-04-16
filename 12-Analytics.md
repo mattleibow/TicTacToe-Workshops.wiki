@@ -1,11 +1,13 @@
 In this section, we are going to look at adding analytics and crash reporting to mobile apps and games. We will then be able to track errors and what the users do to find ways in which to improve the experience.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Adding the analytics SDK
 
 The first thing we need to do is to add a couple of NuGet packages to all the projects in our game. We need to install the following packages into the .NET Standard library and the iOS, Android and Windows apps:
 
- * [Microsoft.AppCenter.Analytics](https://www.nuget.org/packages/Microsoft.AppCenter.Analytics)
- * [Microsoft.AppCenter.Crashes](https://www.nuget.org/packages/Microsoft.AppCenter.Crashes)
+ * [Microsoft.AppCenter.Analytics][analytics-nuget]
+ * [Microsoft.AppCenter.Crashes][crashes-nuget]
 
 Once the packages are installed, we can add the startup logic for the SDK to start monitoring our game.
 
@@ -19,9 +21,19 @@ AppCenter.Start(
     typeof(Analytics), typeof(Crashes));
 ```
 
+> In order for anything to reach the servers, we must make sure the app can connect to the internet. This means that Android has the `android.permission.INTERNET` and `android.permission.ACCESS_NETWORK_STATE` permissions in the manifest. The `Internet (Client)` capability also needs to be enabled for UWP. You can [read more about connectivity][connectivity] in the docs.
+
 The app secrets are located on the `Settings` page. You can then click the three vertical dots in the top right. In the menu that pops up, you can select `Copy app secret`.
 
 > Each app has a unique secret, so be sure to copy them from each app.
+
+One thing we can do to help with debugging what is sent and when, is to add more logging to App Center by setting the `LogLevel` property. This just takes one line of code to do, but we should make sure we only do it for debug builds. And, this should be done before calling the `Start` method:
+
+```csharp
+#if DEBUG
+AppCenter.LogLevel = LogLevel.Verbose;
+#endif
+```
 
 <p align="center">
 <img src="images/12-copy-app-secrets.gif" />
@@ -33,7 +45,7 @@ That is it! We can now run our game and watch as the data reaches the analytics 
 <img src="images/12-start-analytics.gif" />
 </p>
 
-> You can [read more about the App Center SDK](https://docs.microsoft.com/en-us/appcenter/sdk) in the docs.
+> You can [read more about the App Center SDK][appcenter-sdk] in the docs.
 
 ## Testing crash and error reporting
 
@@ -70,13 +82,15 @@ catch (Exception ex)
 
 If we head to the portal, we can see our crash and our error that we sent.
 
+> At this point in the game, we don't have anything that should throw any errors. If there is a crash, the automatic crash handling will catch it.
+
 <p align="center">
 <img src="images/12-crash-error.gif" />
 </p>
 
 > Make sure to remove the exception from the code before continuing.
 
-> You can [read more about crash and error reporting](https://docs.microsoft.com/en-us/appcenter/sdk/crashes/xamarin) in the docs.
+> You can [read more about crash and error reporting][crashes] in the docs.
 
 ## Reporting events
 
@@ -112,3 +126,11 @@ We can now run the game a few times and play a few games. If we leave the game p
 </p>
 
 > You can [read more about analytics and event tracking](https://docs.microsoft.com/en-us/appcenter/sdk/analytics/xamarin) in the docs.
+
+[analytics-nuget]: https://www.nuget.org/packages/Microsoft.AppCenter.Analytics
+[crashes-nuget]: https://www.nuget.org/packages/Microsoft.AppCenter.Crashes
+[connectivity]: https://docs.microsoft.com/en-us/xamarin/essentials/connectivity
+[appcenter-sdk]: https://docs.microsoft.com/en-us/appcenter/sdk
+[crashes]: https://docs.microsoft.com/en-us/appcenter/sdk/crashes/xamarin
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/12-analytics
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/11-completing-the-game...12-analytics

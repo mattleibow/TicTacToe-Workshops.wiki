@@ -199,4 +199,4 @@ The Xamarin.Forms Previewer now has a useful preview of what the control will lo
 
 [attached-properties]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/xaml/attached-properties
 [code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/06-advanced-views
-[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/steps/05-custom-fonts...06-advanced-views
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/05-custom-fonts...steps/06-advanced-views

@@ -209,10 +209,11 @@ MainPage = new TabbedPage
 <img width="220" src="images/07-tabbed-page.gif" />
 </p>
 
-> You can [read more about tabbed pages](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/tabbed-page) in the docs.
+> You can [read more about tabbed pages][tabbed] in the docs.
 
 [nav-docs]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation
 [nav-page]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/hierarchical
 [nav-md-page]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/master-detail-page
+[tabbed]: https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/navigation/tabbed-page
 [code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/07-navigation
 [diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/06-advanced-views...steps/07-navigation
