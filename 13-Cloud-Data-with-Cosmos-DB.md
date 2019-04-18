@@ -6,7 +6,7 @@ In this section we will look at saving data from a mobile app in the cloud using
 
 Azure Cosmos DB is a globally distributed, multi-model database service that supports document, key-value, wide-column, and graph databases. It enables us to build highly responsive and highly available applications worldwide by transparently replicating our data wherever our users are. This means that our users will interact with a replica of the data that is closest to them, providing low latency access and high availability.
 
-> You can [read more about Azure Cosmos DB](https://docs.microsoft.com/en-us/azure/cosmos-db) in the docs.
+> You can [read more about Azure Cosmos DB][cosmos-db] in the docs.
 
 The first thing we want to do is to create an instance of Azure Cosmos DB that we are going to use for our game. This is just a few steps in the Azure portal:
 
@@ -23,7 +23,7 @@ The first thing we want to do is to create an instance of Azure Cosmos DB that w
 
 ## Creating the database and collection
 
-Unlike a relational database, Azure Cosmos DB does not use tables and relationships to structure data. In fact, is does not even have any schemas, relationships or indexes. Added data is indexed in order to serve queries quickly.
+Unlike a relational database, Azure Cosmos DB does not use tables and relationships to structure data. In fact, is does not even have any schemas, relationships or indexes. All added data is indexed in order to serve queries quickly.
 
 A typical Azure Cosmos DB will have one or more databases. A database is analogous to a namespace or a group of containers/collections.
 
@@ -31,13 +31,13 @@ Each database will have one or more containers. A container is  the unit of scal
 
 Each collection will have any number of items. An item represents a single entity, such as a table row or a collection document. Because we are using the Core SQL API, our items are called documents.
 
-> You can [read more about Azure Cosmos DB databases, containers and items](https://docs.microsoft.com/en-us/azure/cosmos-db/databases-containers-items) in the docs.
+> You can [read more about Azure Cosmos DB databases, containers and items][items] in the docs.
 
 Items are partitioned in containers to scale individual containers in a database to meet the performance needs of our application. We should select a partition that spreads the data out evenly.
 
 We are going to store the state of a completed game which will include the board layout, the winner and the timestamp of the game. Based on this, the best selection for a partition will be the board layout as it has a fairly wide set of values.
 
-> You can [read more about partitioning](https://docs.microsoft.com/en-us/azure/cosmos-db/partitioning-overview) in the docs.
+> You can [read more about partitioning][partitioning] in the docs.
 
 Although we can create databases and containers using an SDK, for our game, we are just going to create them in the Azure portal.
 
@@ -75,9 +75,9 @@ Now that we have an account, database and collection, we can start writing code 
 
 The first thing we need to do is install the Azure Cosmos DB SDK NuGet package:
 
- * [Microsoft.Azure.DocumentDB.Core](https://www.nuget.org/packages/Microsoft.Azure.DocumentDB.Core)
+ * [Microsoft.Azure.DocumentDB.Core][docdb-nuget]
 
-> In order communicate with the servers, we must make sure the app can connect to the internet. This means that Android has the `android.permission.ACCESS_NETWORK_STATE` permission in the manifest and the `Internet (Client)` capability is enabled for UWP. You can [read more about connectivity](https://docs.microsoft.com/en-us/xamarin/essentials/connectivity) in the docs.
+> In order communicate with the servers, we must make sure the app can connect to the internet. This means that Android has the `android.permission.INTERNET` and `android.permission.ACCESS_NETWORK_STATE` permissions in the manifest. The `Internet (Client)` capability also needs to be enabled for UWP. You can [read more about connectivity][connectivity] in the docs.
 
 ### Creating the data type
 
@@ -406,8 +406,16 @@ private async void OnPlayAgainClicked(object sender, EventArgs e)
 
 > Instead of resetting all the state in the view model, we can just create a new instance.
 
-If we are to run the game now, we will see that we can play a game, and the endgame popover will appear. After a couple of seconds, the stats label will appear with the number of thimes this board has appeared:
+If we are to run the game now, we will see that we can play a game, and the endgame popover will appear. After a couple of seconds, the stats label will appear with the number of times this board has appeared around the world:
 
 <p align="center">
 <img width="220" src="images/13-endgame-screen.gif" />
 </p>
+
+[cosmos-db]: https://docs.microsoft.com/en-us/azure/cosmos-db
+[items]: https://docs.microsoft.com/en-us/azure/cosmos-db/databases-containers-items
+[partitioning]: https://docs.microsoft.com/en-us/azure/cosmos-db/partitioning-overview
+[docdb-nuget]: https://www.nuget.org/packages/Microsoft.Azure.DocumentDB.Core
+[connectivity]: https://docs.microsoft.com/en-us/xamarin/essentials/connectivity
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/13-cloud-data
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/12-analytics...steps/13-cloud-data

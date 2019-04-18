@@ -1,15 +1,17 @@
 In this section, we will look at creating an alternative data store using a local SQLite database. We will support the same operations and have the same type of implementation structure.
 
+> You can view the [code][code] and the [diff][diff] for this step on GitHub.
+
 ## Creating a SQLite database
 
 Creating a local database is not something that is done as an actual step, but rather we just say we want to perform an operation on a database file location. The operation will then make sure the database exists, and if not, create it.
 
 Before we write any code, we will have to make sure we have some NuGets installed:
 
- * [sqlite-net-pcl](https://www.nuget.org/packages/sqlite-net-pcl)
- * [Xamarin.Essentials](https://www.nuget.org/packages/Xamarin.Essentials)
+ * [sqlite-net-pcl][sqlite-nuget]
+ * [Xamarin.Essentials][essentials-nuget]
 
-> We don't _need_ the Xamarin.Essentials package to use database, but we will use some of the features in this library.
+> We don't _need_ to use the Xamarin.Essentials package to use database, but we will use some of the features in this library. It typically comes included in the new Xamarin.Forms project templates, but some older versions of Visual Studio do not include it.
 
 So, to actually create this local version of the cloud database, we are going to create a new class that follows the same API as the cloud database:
 
@@ -59,7 +61,7 @@ public LocalDatabase()
 
 The `SQLiteAsyncConnection` constructor takes a few arguments, but we just need to pass the path to the database file. If the database exists, then a connection is opened and the file can be used. If it does not exist, then the connection will create the database.
 
-> We are using `FileSystem.AppDataDirectory` from Xamarin.Essentials to get the root folder for the database, but we could get this value in other ways.
+> We are using `FileSystem.AppDataDirectory` from Xamarin.Essentials to get the root folder for the database, but we could get this value in other ways. You can [read more about the `FileSystem` type][fs-docs] in the docs.
 
 After a connection is made to the database, we can start running operations on the database. The first thing we do is make sure the tables exist, using the `CreateTableAsync` method of the connection. If the table does not exist, this will create it. If it does exist, then any updates to the `CompletedGame` class will result in those updates being made to the table.
 
@@ -141,3 +143,9 @@ public static LocalDatabase Database { get; } = new LocalDatabase();
 ```
 
 If we run the game now, we will see that it still functions the same, but this time it is using a local SQLite database instead of the Azure Cosmos DB instance.
+
+[sqlite-nuget]: https://www.nuget.org/packages/sqlite-net-pcl
+[essentials-nuget]: https://www.nuget.org/packages/Xamarin.Essentials
+[fs-docs]: https://docs.microsoft.com/en-us/xamarin/essentials/file-system-helpers
+[code]: https://github.com/mattleibow/TicTacToe-Workshops/tree/steps/14-local-data
+[diff]: https://github.com/mattleibow/TicTacToe-Workshops/compare/steps/13-cloud-data...steps/14-local-data
